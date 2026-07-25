@@ -1,0 +1,2973 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Portfólio | Lucas Silva</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #070b14; color: #ffffff; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font-family: inherit; }
+
+    :root {
+      --bg: #070b14;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.14);
+      --text-muted: #a6b0c3;
+      --primary: #00e0ff;
+      --secondary: #8b5cf6;
+      --success: #22c55e;
+      --dark-card: rgba(10, 16, 30, 0.92);
+    }
+
+    .background-glow {
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 224, 255, 0.25), transparent 30%),
+        radial-gradient(circle at 80% 10%, rgba(139, 92, 246, 0.25), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.14), transparent 35%),
+        #070b14;
+    }
+
+    header {
+      width: 100%; position: fixed; top: 0; z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 11, 20, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1180px; margin: 0 auto; padding: 18px 22px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-weight: 900; font-size: 20px; letter-spacing: -0.5px; }
+    .logo span { color: var(--primary); }
+    .nav-links { display: flex; gap: 24px; color: var(--text-muted); font-size: 14px; }
+    .nav-links a { transition: 0.25s ease; }
+    .nav-links a:hover { color: var(--primary); }
+
+    .hero {
+      max-width: 1180px; margin: 0 auto;
+      min-height: 100vh; padding: 150px 22px 80px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr;
+      align-items: center; gap: 60px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px;
+      color: var(--primary); background: rgba(0, 224, 255, 0.08);
+      font-size: 14px; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 76px); line-height: 1;
+      letter-spacing: -3px; margin-bottom: 24px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text; color: transparent;
+    }
+    .hero p { font-size: 18px; line-height: 1.7; color: var(--text-muted); max-width: 650px; margin-bottom: 32px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn { padding: 14px 20px; border-radius: 14px; font-weight: 800; border: 1px solid var(--border); transition: 0.3s ease; cursor: pointer; font-size: 15px; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #06101c; border: none; }
+    .btn-secondary { color: #fff; background: rgba(255, 255, 255, 0.06); }
+    .btn:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+    .photo-card {
+      position: relative; border: 1px solid var(--border); background: var(--card);
+      border-radius: 32px; padding: 22px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+    }
+    .photo-box {
+      width: 100%; aspect-ratio: 1 / 1.15; border-radius: 26px; overflow: hidden;
+      background: linear-gradient(135deg, rgba(0,224,255,0.2), rgba(139,92,246,0.2));
+      display: flex; align-items: center; justify-content: center;
+      border: 1px dashed rgba(255, 255, 255, 0.25);
+    }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .floating-card {
+      position: absolute; bottom: 35px; left: -30px;
+      background: rgba(7, 11, 20, 0.85); border: 1px solid var(--border);
+      backdrop-filter: blur(16px); padding: 16px; border-radius: 18px;
+      max-width: 220px; line-height: 1.5; color: var(--text-muted);
+    }
+    .floating-card strong { color: var(--primary); }
+
+    section { max-width: 1180px; margin: 0 auto; padding: 80px 22px; }
+    .section-title { margin-bottom: 42px; }
+    .section-title small { color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    .section-title h2 { margin-top: 10px; font-size: clamp(32px, 5vw, 48px); letter-spacing: -1.5px; }
+    .section-title p { margin-top: 14px; color: var(--text-muted); max-width: 720px; line-height: 1.7; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .project-card {
+      position: relative; overflow: hidden;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 28px; padding: 28px; transition: 0.35s ease; min-height: 280px;
+    }
+    .project-card:hover { transform: translateY(-8px); border-color: rgba(0, 224, 255, 0.5); box-shadow: 0 25px 70px rgba(0, 224, 255, 0.08); }
+    .project-icon {
+      width: 54px; height: 54px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex; align-items: center; justify-content: center;
+      color: #06101c; font-weight: 900; font-size: 22px; margin-bottom: 22px;
+    }
+    .project-card h3 { font-size: 24px; margin-bottom: 12px; }
+    .project-card p { color: var(--text-muted); line-height: 1.7; margin-bottom: 22px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-size: 12px; padding: 7px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #d9e2f1; border: 1px solid rgba(255, 255, 255, 0.08); }
+
+    .project-showcase { display: grid; grid-template-columns: 360px 1fr; gap: 28px; align-items: stretch; }
+    .project-tabs { display: flex; flex-direction: column; gap: 16px; }
+    .project-tab {
+      width: 100%; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05);
+      border-radius: 22px; padding: 18px; display: flex; gap: 16px; align-items: center;
+      text-align: left; color: #fff; cursor: pointer; transition: 0.3s ease;
+    }
+    .project-tab:hover { transform: translateY(-4px); border-color: rgba(0, 224, 255, 0.45); background: rgba(255, 255, 255, 0.08); }
+    .project-tab.active { border-color: rgba(139, 92, 246, 0.55); background: linear-gradient(135deg, rgba(0, 224, 255, 0.10), rgba(139, 92, 246, 0.14)); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); }
+    .tab-badge { min-width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #071019; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .project-tab strong { display: block; font-size: 18px; margin-bottom: 4px; }
+    .project-tab small { color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+
+    .project-viewer {
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(7,11,20,0.95), rgba(10,16,30,0.92));
+      border-radius: 30px; padding: 24px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px; overflow: hidden; min-height: 544px; position: relative;
+    }
+    .project-viewer::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(139, 92, 246, 0.13), transparent 25%),
+        radial-gradient(circle at bottom left, rgba(0, 224, 255, 0.10), transparent 25%);
+      pointer-events: none;
+    }
+
+    .viewer-image-box {
+      position: relative; border-radius: 24px; overflow: hidden;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      min-height: 420px; display: flex; align-items: center; justify-content: center;
+    }
+    .viewer-glow {
+      position: absolute; width: 280px; height: 280px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,224,255,0.18), transparent 60%);
+      filter: blur(20px); animation: pulseGlow 4s ease-in-out infinite;
+    }
+    .project-preview-img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 22px;
+      position: relative; z-index: 1; animation: floatImage 4.5s ease-in-out infinite;
+    }
+    .viewer-content { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; }
+    .viewer-top { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .viewer-category, .viewer-status { display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .viewer-category { color: var(--primary); background: rgba(0, 224, 255, 0.10); border: 1px solid rgba(0, 224, 255, 0.18); }
+    .viewer-status { color: #d9e2f1; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255,255,255,0.10); }
+    .viewer-content h3 { font-size: clamp(28px, 4vw, 42px); line-height: 1.1; margin-bottom: 16px; }
+    .viewer-content p { color: var(--text-muted); line-height: 1.75; }
+    #projectDescription { margin-bottom: 20px; }
+    .viewer-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .viewer-tag { padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); color: #e8eef9; font-size: 13px; font-weight: 700; }
+    .viewer-highlights { display: grid; gap: 14px; margin-bottom: 24px; }
+    .highlight-card { padding: 16px; border-radius: 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); }
+    .highlight-card strong { display: block; margin-bottom: 8px; color: #fff; }
+    .highlight-card p { margin: 0; font-size: 14px; }
+    .viewer-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    @keyframes floatImage { 0% { transform: translateY(0px); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0px); } }
+    @keyframes pulseGlow { 0% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); opacity: 0.7; } }
+
+
+    .timeline { display: grid; gap: 18px; }
+    .timeline-item { display: grid; grid-template-columns: 140px 1fr; gap: 24px; padding: 24px; border-radius: 24px; background: var(--card); border: 1px solid var(--border); }
+    .timeline-year { color: var(--primary); font-weight: 900; }
+    .timeline-content h3 { margin-bottom: 8px; }
+    .timeline-content p { color: var(--text-muted); line-height: 1.7; }
+
+    .skills-slider { width: 100%; overflow: hidden; padding: 18px 0; margin-bottom: 42px; position: relative; }
+    .skills-slider::before, .skills-slider::after { content: ""; position: absolute; top: 0; width: 120px; height: 100%; z-index: 2; pointer-events: none; }
+    .skills-slider::before { left: 0; background: linear-gradient(90deg, #070b14, transparent); }
+    .skills-slider::after { right: 0; background: linear-gradient(270deg, #070b14, transparent); }
+    .skills-track { display: flex; gap: 14px; width: max-content; animation: slideSkills 26s linear infinite; }
+    .skills-slider:hover .skills-track { animation-play-state: paused; }
+    .skills-track span { white-space: nowrap; padding: 13px 18px; border-radius: 999px; color: #e7eefc; font-weight: 700; font-size: 14px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border); box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.02); }
+    @keyframes slideSkills { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 52px; }
+    .case-card { position: relative; overflow: hidden; padding: 28px; border-radius: 28px; background: linear-gradient(145deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04)); border: 1px solid var(--border); transition: 0.35s ease; }
+    .case-card::before { content: ""; position: absolute; inset: -1px; background: radial-gradient(circle at top right, rgba(0, 224, 255, 0.18), transparent 35%); opacity: 0; transition: 0.35s ease; }
+    .case-card:hover { transform: translateY(-8px); border-color: rgba(0, 224, 255, 0.45); box-shadow: 0 25px 70px rgba(0, 224, 255, 0.08); }
+    .case-card:hover::before { opacity: 1; }
+    .case-number { position: relative; z-index: 1; color: var(--primary); font-weight: 900; margin-bottom: 18px; font-size: 14px; letter-spacing: 1px; }
+    .case-card h3 { position: relative; z-index: 1; font-size: 22px; margin-bottom: 12px; }
+    .case-card p { position: relative; z-index: 1; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
+    .case-result { position: relative; z-index: 1; padding: 14px; border-radius: 16px; background: rgba(0, 224, 255, 0.08); border: 1px solid rgba(0, 224, 255, 0.16); color: #dceeff; line-height: 1.6; font-size: 14px; }
+    .case-result strong { color: var(--primary); }
+
+    .clients-area { padding: 28px; border-radius: 28px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); }
+    .clients-area p { color: var(--text-muted); margin-bottom: 20px; }
+    .clients-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .client-logo { min-height: 74px; border-radius: 18px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; font-weight: 900; color: #ffffff; background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border); transition: 0.3s ease; }
+    .client-logo:hover { transform: translateY(-4px); color: var(--primary); border-color: rgba(0, 224, 255, 0.45); background: rgba(0, 224, 255, 0.08); }
+
+    .contact-card { text-align: center; padding: 48px 28px; border-radius: 32px; border: 1px solid var(--border); background: linear-gradient(135deg, rgba(0, 224, 255, 0.12), rgba(139, 92, 246, 0.12)); }
+    .contact-card h2 { font-size: clamp(30px, 5vw, 46px); margin-bottom: 14px; }
+    .contact-card p { color: var(--text-muted); line-height: 1.7; margin-bottom: 28px; }
+    footer { padding: 30px 22px; text-align: center; color: var(--text-muted); border-top: 1px solid var(--border); }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* ===============================
+       DIRECTSPEED DEMO
+       =============================== */
+    .directspeed-demo {
+      position: relative; z-index: 2; width: 100%; min-height: 420px; padding: 18px;
+      display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 18px; align-items: center;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.18), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(0, 224, 255, 0.13), transparent 35%),
+        rgba(7, 11, 20, 0.92);
+      overflow: hidden;
+    }
+    .ds-demo-copy { position: relative; z-index: 3; }
+    .ds-demo-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; color: #a78bfa; background: rgba(139, 92, 246, 0.12); border: 1px solid rgba(139, 92, 246, 0.28); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 14px; }
+    .ds-demo-badge i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 12px #22c55e; animation: dsBlink 1.4s ease-in-out infinite; font-style: normal; display: inline-block; }
+    .ds-demo-copy h4 { font-size: clamp(24px, 3vw, 34px); line-height: 1.05; margin-bottom: 14px; }
+    .ds-demo-copy h4 span { background: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; color: transparent; }
+    .ds-demo-copy p { color: var(--text-muted); font-size: 14px; line-height: 1.7; margin-bottom: 18px; }
+    .ds-demo-stats { display: flex; gap: 18px; }
+    .ds-demo-stats div { display: flex; flex-direction: column; gap: 3px; }
+    .ds-demo-stats strong { color: var(--primary); font-size: 26px; font-weight: 900; }
+    .ds-demo-stats small { color: var(--text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .ds-demo-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 360px; }
+    .ds-demo-panel { width: 220px; position: absolute; left: 0; top: 50%; transform: translateY(-50%); background: rgba(13, 18, 32, 0.96); border: 1px solid rgba(0, 224, 255, 0.18); border-radius: 18px; overflow: hidden; box-shadow: 0 22px 70px rgba(0, 0, 0, 0.45); z-index: 4; }
+    .ds-panel-top { padding: 12px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: space-between; }
+    .ds-panel-top div { display: flex; align-items: center; gap: 6px; }
+    .ds-panel-top strong { font-size: 12px; }
+    .ds-panel-top strong span { color: var(--primary); }
+    .ds-plane { color: var(--primary); }
+    .ds-panel-top small { padding: 4px 8px; border-radius: 999px; background: rgba(34, 197, 94, 0.12); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.22); font-size: 9px; font-weight: 800; animation: dsPulse 1.5s ease-in-out infinite; }
+    .ds-panel-user { display: flex; align-items: center; gap: 9px; padding: 12px; }
+    .ds-user-avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #06101c; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+    .ds-panel-user strong { display: block; font-size: 12px; }
+    .ds-panel-user span { color: var(--text-muted); font-size: 10px; }
+    .ds-panel-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; padding: 0 12px 12px; }
+    .ds-panel-numbers div { padding: 8px 6px; text-align: center; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.07); }
+    .ds-panel-numbers strong { display: block; font-size: 18px; color: var(--primary); }
+    .ds-panel-numbers span { color: var(--text-muted); font-size: 8px; text-transform: uppercase; }
+    .ds-mini-progress { padding: 0 12px 12px; }
+    .ds-progress-label { display: flex; justify-content: space-between; color: var(--text-muted); font-size: 9px; margin-bottom: 5px; }
+    .ds-progress-bg { height: 5px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
+    .ds-progress-bg div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #22c55e); border-radius: 999px; transition: 0.45s ease; }
+    .ds-message-preview { margin: 0 12px 12px; padding: 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .ds-message-preview small { color: var(--text-muted); font-size: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .ds-message-preview p { margin-top: 5px; color: #e8eef9; font-size: 11px; line-height: 1.5; }
+    .ds-message-preview span { color: #a78bfa; font-weight: 800; }
+
+    .ds-demo-connector { position: absolute; left: 210px; color: var(--primary); font-size: 30px; z-index: 5; animation: dsArrowMove 1.4s ease-in-out infinite; }
+    .ds-demo-phone { position: absolute; right: 0; width: 220px; height: 360px; border-radius: 30px; overflow: hidden; background: #0d1220; border: 2px solid rgba(255, 255, 255, 0.12); box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55); }
+    .ds-phone-notch { width: 78px; height: 22px; background: #070b14; border-radius: 0 0 16px 16px; margin: 0 auto; }
+    .ds-phone-header { padding: 12px 14px; display: flex; align-items: center; gap: 9px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+    .ds-ig-icon { width: 27px; height: 27px; border-radius: 9px; background: linear-gradient(135deg, #f77737, #e1306c, #833ab4); display: flex; align-items: center; justify-content: center; }
+    .ds-phone-header strong { display: block; font-size: 12px; }
+    .ds-phone-header span { display: block; color: var(--text-muted); font-size: 9px; }
+    .ds-phone-progress { height: 4px; margin: 7px 14px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
+    .ds-phone-progress div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #22c55e); transition: 0.45s ease; }
+    .ds-demo-list { padding: 4px 0; }
+    .ds-demo-dm { display: flex; align-items: center; gap: 8px; padding: 9px 13px; opacity: 0; transform: translateX(-10px); animation: dsDmIn 0.35s ease forwards; }
+    .ds-demo-dm.sending { background: rgba(139, 92, 246, 0.10); }
+    .ds-dm-avatar { width: 31px; height: 31px; border-radius: 50%; background: linear-gradient(135deg, #667eea, #764ba2); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 900; flex-shrink: 0; position: relative; }
+    .ds-dm-avatar::after { content: ""; position: absolute; right: 0; bottom: 0; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; border: 2px solid #0d1220; }
+    .ds-dm-info { flex: 1; min-width: 0; }
+    .ds-dm-info strong { display: block; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ds-dm-info span { display: block; color: var(--text-muted); font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ds-dm-check { color: #22c55e; font-size: 12px; transform: scale(0); transition: 0.25s ease; }
+    .ds-demo-dm.done .ds-dm-check { transform: scale(1); }
+    .ds-typing { display: inline-flex; gap: 3px; }
+    .ds-typing i { width: 4px; height: 4px; border-radius: 50%; background: #a78bfa; animation: dsTyping 1s infinite; font-style: normal; display: inline-block; }
+    .ds-typing i:nth-child(2) { animation-delay: 0.15s; }
+    .ds-typing i:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes dsBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes dsPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.26); } 50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); } }
+    @keyframes dsArrowMove { 0%, 100% { transform: translateX(0); opacity: 0.6; } 50% { transform: translateX(7px); opacity: 1; } }
+    @keyframes dsDmIn { to { opacity: 1; transform: translateX(0); } }
+    @keyframes dsTyping { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-4px); opacity: 1; } }
+
+    @media (max-width: 1000px) {
+      .project-showcase { grid-template-columns: 1fr; }
+      .project-viewer { grid-template-columns: 1fr; }
+      .viewer-image-box { min-height: 300px; }
+      .directspeed-demo { grid-template-columns: 1fr; }
+      .ds-demo-stage { min-height: 390px; }
+      .ds-demo-panel { left: 5%; }
+      .ds-demo-phone { right: 5%; }
+      .ds-demo-connector { left: 48%; }
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 130px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .floating-card { left: 20px; bottom: 20px; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .cases-grid { grid-template-columns: 1fr; }
+      .clients-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-slider::before, .skills-slider::after { width: 50px; }
+    }
+    @media (max-width: 700px) {
+      section { padding: 65px 18px; }
+      .hero { padding-left: 18px; padding-right: 18px; }
+      .project-tab { padding: 16px; }
+      .tab-badge { min-width: 42px; height: 42px; }
+      .project-viewer { padding: 18px; border-radius: 24px; }
+      .clients-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .directspeed-demo { padding: 14px; }
+      .ds-demo-stage { min-height: 620px; display: grid; gap: 16px; }
+      .ds-demo-panel, .ds-demo-phone, .ds-demo-connector { position: relative; left: auto; right: auto; top: auto; transform: none; margin: 0 auto; }
+      .ds-demo-connector { transform: rotate(90deg); }
+    }
+
+    /* ===============================
+       REFINO VISUAL — VERSÃO MAIS ELEGANTE
+       =============================== */
+
+    .hero h1 {
+      max-width: 760px;
+    }
+
+    .hero p {
+      max-width: 620px;
+    }
+
+    .projects-compact-section {
+      padding-top: 50px;
+      padding-bottom: 55px;
+    }
+
+    .projects-compact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .compact-project-card {
+      min-height: 170px;
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255,255,255,0.10);
+      transition: 0.28s ease;
+    }
+
+    .compact-project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 224, 255, 0.34);
+      background: rgba(0, 224, 255, 0.065);
+    }
+
+    .compact-project-card span {
+      display: inline-flex;
+      margin-bottom: 14px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--primary);
+      background: rgba(0, 224, 255, 0.09);
+      border: 1px solid rgba(0, 224, 255, 0.16);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+    }
+
+    .compact-project-card h3 {
+      font-size: 18px;
+      margin-bottom: 9px;
+    }
+
+    .compact-project-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .project-showcase {
+      grid-template-columns: 295px 1fr;
+      gap: 20px;
+    }
+
+    .project-tabs {
+      gap: 12px;
+    }
+
+    .project-tab {
+      border-radius: 18px;
+      padding: 14px;
+      gap: 12px;
+    }
+
+    .tab-badge {
+      min-width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    .project-tab strong {
+      font-size: 16px;
+    }
+
+    .project-tab small {
+      font-size: 12px;
+    }
+
+    .project-viewer {
+      grid-template-columns: 1fr 0.72fr;
+      gap: 18px;
+      min-height: 455px;
+      padding: 18px;
+      border-radius: 26px;
+    }
+
+    .viewer-image-box {
+      min-height: 350px;
+      border-radius: 20px;
+    }
+
+    .viewer-glow {
+      width: 220px;
+      height: 220px;
+    }
+
+    .viewer-content {
+      justify-content: center;
+    }
+
+
+
+
+
+    .viewer-top {
+      margin-bottom: 14px;
+    }
+
+    .viewer-category,
+    .viewer-status {
+      padding: 7px 10px;
+      font-size: 11px;
+    }
+
+    .viewer-content h3 {
+      font-size: clamp(26px, 3vw, 36px);
+      margin-bottom: 12px;
+    }
+
+    .viewer-content p {
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    #projectDescription {
+      margin-bottom: 18px;
+    }
+
+    .viewer-tags {
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .viewer-tag {
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    .viewer-actions .btn {
+      padding: 12px 16px;
+      font-size: 14px;
+      border-radius: 12px;
+    }
+
+    .directspeed-demo {
+      min-height: 350px;
+      padding: 14px;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 12px;
+      border-radius: 18px;
+    }
+
+    .ds-demo-copy h4 {
+      font-size: clamp(22px, 2.4vw, 28px);
+      margin-bottom: 10px;
+    }
+
+    .ds-demo-copy p {
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .ds-demo-badge {
+      font-size: 10px;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+    }
+
+    .ds-demo-stats strong {
+      font-size: 22px;
+    }
+
+    .ds-demo-stage {
+      min-height: 315px;
+    }
+
+    .ds-demo-panel {
+      width: 190px;
+      border-radius: 16px;
+    }
+
+    .ds-panel-top,
+    .ds-panel-user {
+      padding: 10px;
+    }
+
+    .ds-panel-numbers {
+      padding: 0 10px 10px;
+      gap: 6px;
+    }
+
+    .ds-panel-numbers div {
+      padding: 7px 5px;
+    }
+
+    .ds-message-preview {
+      margin: 0 10px 10px;
+      padding: 8px;
+    }
+
+    .ds-demo-connector {
+      left: 180px;
+      font-size: 25px;
+    }
+
+    .ds-demo-phone {
+      width: 190px;
+      height: 315px;
+      border-radius: 26px;
+    }
+
+    .ds-phone-header {
+      padding: 10px 12px;
+    }
+
+    .ds-demo-dm {
+      padding: 8px 11px;
+    }
+
+    /* A classe antiga não é mais usada no JS; fica neutra para evitar animação no container inteiro. */
+    .fade-switch {
+      animation: none !important;
+    }
+
+    @media (max-width: 1000px) {
+      .project-showcase {
+        grid-template-columns: 1fr;
+      }
+
+      .project-viewer {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-compact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .directspeed-demo {
+        grid-template-columns: 1fr;
+      }
+
+      .ds-demo-stage {
+        min-height: 360px;
+      }
+
+      .ds-demo-panel {
+        left: 8%;
+      }
+
+      .ds-demo-phone {
+        right: 8%;
+      }
+
+      .ds-demo-connector {
+        left: 48%;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .projects-compact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-viewer {
+        min-height: auto;
+      }
+
+      .viewer-image-box {
+        min-height: 300px;
+      }
+    }
+
+  
+    /* ── HUB EMBED VARS ── */
+    :root {
+      --hub-bg:#06080f; --hub-panel:#0d1120; --hub-sidebar:#0a0d1a;
+      --hub-card:rgba(255,255,255,0.05); --hub-border:rgba(255,255,255,0.08);
+      --hub-muted:#7a8299;
+      --pink:#e91e8c; --purple-hub:#8b5cf6; --cyan-hub:#00e0ff;
+      --green-hub:#22c55e; --orange-hub:#f59e0b; --red-hub:#ef4444;
+    }
+    @keyframes crmDot { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .crm-hub-embed { display:flex; flex-direction:column; }
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#06080f;color:#fff;overflow-x:hidden;min-height:100vh}
+
+/* ── VARIABLES ── */
+
+
+/* ── HERO WRAPPER ── */
+.hero-section{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 24px;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(233,30,140,0.18), transparent 35%),
+    radial-gradient(circle at 80% 10%, rgba(139,92,246,0.18), transparent 35%),
+    radial-gradient(circle at 50% 90%, rgba(0,224,255,0.10), transparent 30%),
+    #06080f;
+  position:relative;overflow:hidden;
+}
+.hero-section::before{
+  content:"";position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Ccircle cx='1' cy='1' r='1' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+
+.hero-top{text-align:center;margin-bottom:48px;position:relative;z-index:2}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 16px;border-radius:999px;
+  background:rgba(233,30,140,0.12);border:1px solid rgba(233,30,140,0.3);
+  color:#f06ab5;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  margin-bottom:20px;
+}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:#e91e8c;box-shadow:0 0 8px #e91e8c;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero-top h1{
+  font-size:clamp(38px,6vw,68px);font-weight:900;line-height:1;letter-spacing:-2px;margin-bottom:16px;
+}
+.hero-top h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--pink),var(--purple-hub),var(--cyan-hub));
+  -webkit-background-clip:text;color:transparent;
+}
+.hero-top p{color:var(--hub-muted);font-size:17px;line-height:1.7;max-width:580px;margin:0 auto 28px;}
+.hero-features{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
+.feat-pill{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 14px;border-radius:999px;
+  border:1px solid var(--hub-border);background:rgba(255,255,255,0.04);
+  font-size:12px;font-weight:600;color:#c4cfdf;
+}
+.feat-pill .ico{font-size:14px}
+
+/* ── SCREEN SHOWCASE ── */
+.crm-hub-embed .showcase-wrap{
+  position:relative;z-index:2;
+  width:100%;max-width:1100px;
+  display:grid;grid-template-columns:220px 1fr;gap:0;
+  border-radius:20px;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.10);
+  box-shadow:0 40px 120px rgba(0,0,0,0.7),0 0 0 1px rgba(255,255,255,0.04);
+  height:100%;
+}
+
+/* ── SIDEBAR ── */
+.hub-sidebar{
+  background:var(--sidebar);
+  border-right:1px solid var(--hub-border);
+  padding:0;display:flex;flex-direction:column;
+}
+.hub-logo{
+  padding:18px 16px;border-bottom:1px solid var(--hub-border);
+  display:flex;align-items:center;gap:10px;
+}
+.hub-logo-icon{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,#e91e8c,#8b5cf6);
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.hub-logo-text strong{display:block;font-size:13px;font-weight:800}
+.hub-logo-text span{font-size:10px;color:var(--hub-muted)}
+.hub-nav{flex:1;padding:12px 8px;display:flex;flex-direction:column;gap:2px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 10px;border-radius:10px;
+  font-size:12px;font-weight:500;color:var(--hub-muted);
+  cursor:pointer;transition:.2s;position:relative;
+}
+.nav-item.active{background:linear-gradient(135deg,rgba(233,30,140,.2),rgba(139,92,246,.2));color:#fff;font-weight:700}
+.nav-item.active::before{content:"";position:absolute;left:0;top:20%;height:60%;width:3px;background:linear-gradient(180deg,var(--pink),var(--purple-hub));border-radius:0 2px 2px 0}
+.nav-item .nav-ico{font-size:14px;width:18px;text-align:center}
+.hub-footer{padding:12px 16px;border-top:1px solid var(--hub-border);font-size:10px;color:var(--hub-muted)}
+
+/* ── MAIN CONTENT AREA ── */
+.hub-main{background:var(--hub-panel);position:relative;overflow:hidden}
+.hub-screen{
+  position:absolute;inset:0;
+  padding:20px 22px;
+  opacity:0;transform:translateX(20px);
+  transition:opacity .55s cubic-bezier(.4,0,.2,1), transform .55s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;
+  overflow:hidden;
+}
+.hub-screen.active{opacity:1;transform:translateX(0);pointer-events:auto}
+.hub-screen.leaving{opacity:0;transform:translateX(-20px)}
+
+.screen-title{font-size:22px;font-weight:800;margin-bottom:4px}
+.screen-sub{font-size:11px;color:var(--hub-muted);margin-bottom:18px}
+
+/* ── STAT CARDS ── */
+.stat-row{display:grid;gap:10px;margin-bottom:14px}
+.stat-row.cols4{grid-template-columns:repeat(4,1fr)}
+.stat-row.cols3{grid-template-columns:repeat(3,1fr)}
+.stat-row.cols2{grid-template-columns:repeat(2,1fr)}
+.stat-card{
+  background:var(--hub-card);border:1px solid var(--hub-border);border-radius:12px;padding:14px;
+  position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at top right,rgba(255,255,255,.04),transparent 60%);
+}
+.stat-icon{font-size:16px;margin-bottom:8px;opacity:.7}
+.stat-val{font-size:26px;font-weight:900;line-height:1;margin-bottom:3px}
+.stat-lbl{font-size:10px;color:var(--hub-muted);text-transform:uppercase;letter-spacing:.5px}
+.stat-val.pink{color:var(--pink)} .stat-val.purple{color:var(--purple-hub)}
+.stat-val.cyan{color:var(--cyan-hub)} .stat-val.green{color:var(--green-hub)}
+.stat-val.orange{color:var(--orange-hub)} .stat-val.red{color:var(--red-hub)} .stat-val.white{color:#fff}
+
+/* ── ALERT BANNER ── */
+.alert-banner{
+  padding:10px 14px;border-radius:10px;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;font-size:12px;
+}
+.alert-banner.orange{background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.25);color:#fcd34d}
+.alert-banner.pink{background:rgba(233,30,140,.10);border:1px solid rgba(233,30,140,.25);color:#f9a8d4}
+
+/* ── TABLES ── */
+.hub-table{width:100%;border-collapse:collapse;font-size:11px}
+.hub-table th{padding:8px 10px;text-align:left;color:var(--hub-muted);font-weight:600;border-bottom:1px solid var(--hub-border);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.hub-table td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.04)}
+.status-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:9px;font-weight:700}
+.status-pill.atrasado{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.25)}
+.status-pill.ok{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.25)}
+.status-pill.pendente{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.25)}
+
+/* ── INFLUENCER CARDS ── */
+.inf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.inf-card{
+  background:rgba(255,255,255,.04);border:1px solid var(--hub-border);border-radius:12px;padding:12px;
+  border-top:2px solid;
+}
+.inf-card:nth-child(1){border-top-color:var(--pink)}
+.inf-card:nth-child(2){border-top-color:var(--purple-hub)}
+.inf-card:nth-child(3){border-top-color:var(--cyan-hub)}
+.inf-card:nth-child(4){border-top-color:var(--orange-hub)}
+.inf-header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.inf-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple-hub));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0}
+.inf-name{font-size:11px;font-weight:700}
+.inf-handle{font-size:9px;color:var(--hub-muted)}
+.inf-tags{display:flex;gap:4px;flex-wrap:wrap}
+.inf-tag{font-size:9px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--hub-border);color:#c4cfdf}
+.inf-tag.ativa{background:rgba(34,197,94,.12);color:#4ade80;border-color:rgba(34,197,94,.25)}
+.inf-collabs{font-size:9px;color:var(--purple-hub);margin-top:6px}
+
+/* ── CALENDAR ── */
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-nav{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.cal-views{display:flex;gap:6px}
+.cal-view-btn{padding:4px 10px;border-radius:7px;font-size:10px;font-weight:600;background:rgba(255,255,255,.05);border:1px solid var(--hub-border);color:var(--hub-muted);cursor:pointer}
+.cal-view-btn.active{background:var(--purple-hub);color:#fff;border-color:var(--purple-hub)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--hub-border);border-radius:10px;overflow:hidden}
+.cal-day-head{background:var(--hub-panel);padding:6px;text-align:center;font-size:9px;font-weight:700;color:var(--hub-muted);text-transform:uppercase}
+.cal-day{background:#0a0d1a;min-height:56px;padding:4px 5px;position:relative}
+.cal-day.today{background:rgba(233,30,140,.08)}
+.cal-num{font-size:10px;font-weight:700;margin-bottom:3px;color:var(--hub-muted)}
+.cal-day.today .cal-num{color:var(--pink);background:var(--pink);color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px}
+.cal-event{font-size:8px;padding:2px 4px;border-radius:3px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.cal-event.pink{background:rgba(233,30,140,.25);color:#f9a8d4}
+.cal-event.purple{background:rgba(139,92,246,.25);color:#c4b5fd}
+.cal-event.cyan{background:rgba(0,224,255,.20);color:#a5f3fc}
+.cal-event.green{background:rgba(34,197,94,.20);color:#86efac}
+
+/* ── CHARTS ── */
+.chart-row{display:grid;grid-template-columns:1.4fr .6fr;gap:10px;margin-bottom:10px}
+.chart-box{background:var(--hub-card);border:1px solid var(--hub-border);border-radius:12px;padding:14px}
+.chart-title{font-size:11px;font-weight:700;margin-bottom:12px;color:#e8eef9}
+.line-chart{position:relative;height:80px;overflow:hidden}
+.line-path{position:absolute;bottom:0;left:0;right:0;height:100%}
+svg.chart{width:100%;height:100%;overflow:visible}
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.donut-legend{width:100%;font-size:9px;color:var(--hub-muted);display:flex;flex-direction:column;gap:4px}
+.donut-leg-item{display:flex;align-items:center;gap:6px}
+.donut-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* ── FINANCE ── */
+.fin-rows{display:flex;flex-direction:column;gap:6px}
+.fin-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 12px;border-radius:10px;
+  background:rgba(255,255,255,.03);border:1px solid var(--hub-border);
+}
+.fin-row-left{display:flex;align-items:center;gap:8px}
+.fin-ico{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.fin-ico.green-bg{background:rgba(34,197,94,.15)}
+.fin-ico.red-bg{background:rgba(239,68,68,.15)}
+.fin-row-name{font-size:12px;font-weight:600}
+.fin-row-date{font-size:10px;color:var(--hub-muted)}
+.fin-amount{font-size:13px;font-weight:800}
+.fin-amount.green{color:var(--green-hub)}
+.fin-amount.red{color:var(--red-hub)}
+
+/* ── ROI ── */
+.roi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.roi-card{
+  padding:14px;border-radius:12px;border:1px solid var(--hub-border);
+  background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  position:relative;overflow:hidden;
+}
+.roi-card::before{content:"";position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;opacity:.15}
+.roi-card:nth-child(1)::before{background:var(--pink)}
+.roi-card:nth-child(2)::before{background:var(--green-hub)}
+.roi-card:nth-child(3)::before{background:var(--purple-hub)}
+.roi-card:nth-child(4)::before{background:var(--orange-hub)}
+.roi-label{font-size:10px;color:var(--hub-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.roi-val{font-size:22px;font-weight:900}
+.roi-val.pink{color:var(--pink)} .roi-val.green{color:var(--green-hub)} .roi-val.purple{color:var(--purple-hub)} .roi-val.orange{color:var(--orange-hub)}
+.roi-change{font-size:10px;margin-top:4px}
+.roi-bar-wrap{margin-top:6px;height:4px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.roi-bar{height:100%;border-radius:99px;transition:width 1.2s ease}
+.roi-bar.pink{background:linear-gradient(90deg,var(--pink),var(--purple-hub))}
+.roi-bar.green{background:var(--green-hub)}
+.roi-bar.purple{background:var(--purple-hub)}
+.roi-bar.orange{background:var(--orange-hub)}
+
+/* ── IA ASSISTANT ── */
+.ia-window{
+  background:rgba(255,255,255,.03);border:1px solid var(--hub-border);border-radius:12px;
+  overflow:hidden;height:240px;display:flex;flex-direction:column;
+}
+.ia-header{padding:10px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--hub-border);display:flex;align-items:center;gap:8px}
+.ia-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple-hub));display:flex;align-items:center;justify-content:center;font-size:12px}
+.ia-name{font-size:11px;font-weight:700}
+.ia-online{font-size:9px;color:var(--green-hub);display:flex;align-items:center;gap:4px}
+.ia-online::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green-hub);box-shadow:0 0 6px var(--green-hub)}
+.ia-messages{flex:1;overflow:hidden;padding:10px;display:flex;flex-direction:column;gap:6px}
+.ia-msg{max-width:85%;font-size:10px;line-height:1.5;padding:7px 10px;border-radius:10px}
+.ia-msg.bot{background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.2);color:#ddd6fe;align-self:flex-start;border-radius:4px 10px 10px 10px}
+.ia-msg.user{background:rgba(233,30,140,.15);border:1px solid rgba(233,30,140,.2);color:#fce7f3;align-self:flex-end;border-radius:10px 4px 10px 10px}
+.ia-msg.typing{background:rgba(139,92,246,.10)}
+.ia-typing{display:inline-flex;gap:3px;align-items:center;padding:2px 0}
+.ia-typing i{width:4px;height:4px;border-radius:50%;background:#a78bfa;animation:iaType 1s infinite;font-style:normal}
+.ia-typing i:nth-child(2){animation-delay:.15s}
+.ia-typing i:nth-child(3){animation-delay:.3s}
+@keyframes iaType{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-3px);opacity:1}}
+.ia-input{padding:8px 12px;border-top:1px solid var(--hub-border);display:flex;align-items:center;gap:8px}
+.ia-input-box{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--hub-border);border-radius:8px;padding:6px 10px;font-size:10px;color:#fff}
+.ia-send{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--pink),var(--purple-hub));display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer}
+
+/* ── LEMBRETE CARD ── */
+.reminder-list{display:flex;flex-direction:column;gap:6px}
+.reminder{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:10px;
+  background:rgba(255,255,255,.03);border:1px solid var(--hub-border);
+}
+.reminder-ico{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.reminder-ico.pink-bg{background:rgba(233,30,140,.15)}
+.reminder-ico.orange-bg{background:rgba(245,158,11,.15)}
+.reminder-ico.purple-bg{background:rgba(139,92,246,.15)}
+.reminder-ico.cyan-bg{background:rgba(0,224,255,.15)}
+.reminder-body{flex:1}
+.reminder-title{font-size:11px;font-weight:700}
+.reminder-meta{font-size:9px;color:var(--hub-muted);margin-top:1px}
+.reminder-badge{font-size:9px;padding:3px 8px;border-radius:999px;font-weight:700;flex-shrink:0}
+.reminder-badge.urgente{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.25)}
+.reminder-badge.hoje{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.25)}
+.reminder-badge.amanha{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.25)}
+
+/* ── PROGRESS BAR ANIMATED ── */
+.prog-bar{height:5px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:4px}
+.prog-fill{height:100%;border-radius:99px;width:0%;transition:width 1.5s ease .3s}
+
+/* ── SCREEN INDICATOR ── */
+.screen-indicators{
+  display:flex;gap:8px;justify-content:center;margin-top:20px;position:relative;z-index:2;
+}
+.screen-ind{
+  width:28px;height:4px;border-radius:99px;
+  background:rgba(255,255,255,.15);cursor:pointer;transition:all .3s;
+}
+.screen-ind.active{width:48px;background:linear-gradient(90deg,var(--pink),var(--purple-hub))}
+
+/* ── SCREEN LABEL ── */
+.screen-label{
+  text-align:center;margin-top:12px;
+  font-size:12px;color:var(--hub-muted);font-weight:600;
+  position:relative;z-index:2;min-height:18px;
+  transition:opacity .3s;
+}
+
+/* ── BOTTOM FEATURES ── */
+.bottom-features{
+  width:100%;max-width:1100px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  margin-top:40px;position:relative;z-index:2;
+}
+.bf-card{
+  padding:20px;border-radius:16px;
+  background:rgba(255,255,255,.04);border:1px solid var(--hub-border);
+  transition:.3s;
+}
+.bf-card:hover{transform:translateY(-4px);border-color:rgba(233,30,140,.3)}
+.bf-ico{font-size:24px;margin-bottom:10px}
+.bf-title{font-size:13px;font-weight:700;margin-bottom:6px}
+.bf-desc{font-size:11px;color:var(--hub-muted);line-height:1.6}
+
+/* ── ANIMATIONS ── */
+.count-up{display:inline-block}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.slide-up{animation:slideUp .6s ease both}
+
+/* NUMBER COUNTER */
+@keyframes countUp{from{opacity:0}to{opacity:1}}
+
+
+    /* ── JORNADA MELHORADA ── */
+    .timeline-year {
+      color: var(--primary); font-weight: 900; font-size: 13px;
+      display: flex; flex-direction: column; gap: 6px; padding-top: 2px;
+    }
+    .tl-tag {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      background: rgba(0,224,255,0.10); border: 1px solid rgba(0,224,255,0.22);
+      font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+      color: var(--primary); width: fit-content;
+    }
+    .tl-pills {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+    }
+    .tl-pills span {
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10);
+      color: #c4cfdf;
+    }
+    .timeline-content h3 { font-size: 17px; margin-bottom: 7px; font-weight: 700; }
+    .timeline-item {
+      transition: border-color .25s;
+    }
+    .timeline-item:hover { border-color: rgba(0,224,255,0.28); }
+
+    /* ── SKILLS GRID ── */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-bottom: 40px;
+    }
+    .skill-area {
+      padding: 22px 20px; border-radius: 20px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      transition: .28s ease;
+    }
+    .skill-area:hover {
+      transform: translateY(-4px); border-color: rgba(0,224,255,0.30);
+      background: rgba(0,224,255,0.04);
+    }
+    .skill-area-icon { font-size: 26px; margin-bottom: 12px; }
+    .skill-area-title { font-size: 15px; font-weight: 800; margin-bottom: 8px; color: #fff; }
+    .skill-area-desc { font-size: 13px; line-height: 1.65; color: var(--text-muted); }
+
+    /* ── CLIENTS AREA IMPROVED ── */
+    .clients-area { padding: 24px 28px; border-radius: 24px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+    .clients-area p { color: var(--text-muted); margin-bottom: 18px; font-size: 14px; }
+    .clients-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; }
+    .client-logo {
+      min-height: 76px; border-radius: 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 14px 10px; font-weight: 800; font-size: 13px;
+      color: #fff; background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      transition: .25s; gap: 4px; line-height: 1.3;
+    }
+    .client-logo span { font-size: 18px; }
+    .client-logo:hover { transform: translateY(-3px); color: var(--primary); border-color: rgba(0,224,255,0.4); background: rgba(0,224,255,0.07); }
+
+    /* ── CONTACT IMPROVED ── */
+    .contact-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+      background: rgba(34,197,94,0.10); border: 1px solid rgba(34,197,94,0.25);
+      color: #4ade80; font-size: 12px; font-weight: 700; letter-spacing: .3px;
+    }
+    .contact-badge::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: #22c55e; box-shadow: 0 0 8px #22c55e;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .contact-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 22px; }
+    .contact-trust {
+      display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+      font-size: 12px; color: var(--text-muted); font-weight: 600;
+    }
+    .contact-trust span { display: flex; align-items: center; gap: 5px; }
+
+    /* ── FOOTER IMPROVED ── */
+    .footer-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .footer-logo { font-weight: 900; font-size: 18px; }
+    .footer-logo span { color: var(--primary); }
+
+    /* ── RESPONSIVE NEW SECTIONS ── */
+    @media (max-width: 900px) {
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+      .clients-grid { grid-template-columns: repeat(2,1fr); }
+      .contact-trust { gap: 12px; }
+    }
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .clients-grid { grid-template-columns: repeat(2,1fr); }
+      .tl-pills { gap: 4px; }
+      .tl-pills span { font-size: 10px; padding: 3px 8px; }
+      .footer-inner { justify-content: center; text-align: center; flex-direction: column; gap: 6px; }
+    }
+
+
+    /* ── PROJECT TABS — sem badges, com ícone e seta ── */
+    .proj-tab-icon {
+      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.10);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; transition: .25s;
+    }
+    .project-tab.active .proj-tab-icon {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none; color: #06101c;
+    }
+    .proj-tab-arrow {
+      margin-left: auto; flex-shrink: 0;
+      color: rgba(255,255,255,0.2); font-size: 16px; transition: .25s;
+    }
+    .project-tab.active .proj-tab-arrow { color: var(--primary); }
+    .project-tab:hover .proj-tab-arrow { color: rgba(255,255,255,0.5); transform: translateX(3px); }
+
+    /* Remove tab-badge from CSS (no longer in HTML but keep definition harmless) */
+    .tab-badge { display: none; }
+
+    /* ── CRM HUB EMBED base — overridden by .crm-mode rules above ── */
+    .crm-hub-embed {
+      border-radius: 18px; overflow: hidden;
+      flex-direction: column;
+    }
+    #crmMockupWrap {
+      flex: 1; overflow: hidden; position: relative;
+    }
+
+    /* ── PROJECT TABS — slide-in animation on active ── */
+    @keyframes tabSlideIn {
+      from { opacity: 0; transform: translateX(-8px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .project-tab.active { animation: tabSlideIn .3s ease; }
+
+    /* mobile CRM embed */
+    @media (max-width: 1000px) {
+      .crm-hub-embed { position: relative !important; height: 380px !important; }
+    }
+
+
+    /* ══════════════════════════════════════════════════
+       CRM MODE — layout expands when CRM tab is active
+    ══════════════════════════════════════════════════ */
+
+    /* Normal mode: side-by-side (tabs left, viewer right) */
+    /* CRM mode: tabs become horizontal row, hub fills full width */
+
+    .project-showcase.crm-mode {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    /* Tabs become a horizontal row in CRM mode */
+    .project-showcase.crm-mode .project-tabs {
+      flex-direction: row;
+      gap: 10px;
+    }
+    .project-showcase.crm-mode .project-tab {
+      flex: 1;
+      padding: 12px 16px;
+      gap: 10px;
+    }
+    .project-showcase.crm-mode .project-tab strong {
+      font-size: 14px;
+    }
+    .project-showcase.crm-mode .project-tab small {
+      display: none; /* hide subtitle in horizontal mode */
+    }
+
+    /* CRM viewer: full-width, taller */
+    .project-showcase.crm-mode .project-viewer {
+      grid-template-columns: 1fr;
+      min-height: auto;
+      padding: 0;
+      border: none;
+      background: none;
+      gap: 0;
+    }
+    .project-showcase.crm-mode .project-viewer::before { display: none; }
+
+    /* Hub container: full width, no scaling needed */
+    .project-showcase.crm-mode .viewer-image-box {
+      height: auto;
+      min-height: auto;
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    /* CRM embed fills naturally */
+    .project-showcase.crm-mode #crmHubEmbed {
+      position: relative !important;
+      inset: auto !important;
+      width: 100% !important;
+      height: auto !important;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.10);
+      overflow: hidden;
+    }
+
+    /* CRM info panel: show as a bottom strip in crm-mode */
+    .project-showcase.crm-mode .viewer-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 20px 24px;
+      background: linear-gradient(145deg, rgba(7,11,20,0.95), rgba(10,16,30,0.92));
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 20px 20px;
+      margin-top: -4px;
+    }
+    .project-showcase.crm-mode .viewer-top {
+      grid-column: 1 / -1;
+      margin-bottom: 4px;
+    }
+    .project-showcase.crm-mode #projectTitle {
+      grid-column: 1;
+      font-size: 22px;
+      margin-bottom: 4px;
+      align-self: center;
+    }
+    .project-showcase.crm-mode #projectDescription {
+      grid-column: 2;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 0;
+      color: var(--text-muted);
+    }
+    .project-showcase.crm-mode #projectTags {
+      display: none; /* hide tags in crm-mode, not enough space */
+    }
+    .project-showcase.crm-mode .viewer-actions {
+      grid-column: 3;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: center;
+    }
+    .project-showcase.crm-mode .viewer-actions .btn {
+      width: 100%;
+      text-align: center;
+      justify-content: center;
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+
+    /* Hub mockup wrapper: NO scaling, natural size */
+    .project-showcase.crm-mode #crmMockupWrap {
+      transform: none !important;
+      width: 100% !important;
+      height: auto !important;
+      max-width: none !important;
+      max-height: none !important;
+    }
+
+    /* showcase-wrap inside CRM embed: full width */
+    .project-showcase.crm-mode .showcase-wrap {
+      width: 100% !important;
+      height: 520px !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Smooth transition when switching */
+    .project-showcase {
+      transition: none; /* instant layout switch */
+    }
+
+    /* Mobile: stack everything */
+    @media (max-width: 900px) {
+      .project-showcase.crm-mode .project-tabs {
+        flex-direction: column;
+      }
+      .project-showcase.crm-mode .viewer-content {
+        grid-template-columns: 1fr;
+      }
+      .project-showcase.crm-mode #projectTitle,
+      .project-showcase.crm-mode #projectDescription,
+      .project-showcase.crm-mode .viewer-actions {
+        grid-column: 1;
+      }
+      .project-showcase.crm-mode .showcase-wrap {
+        height: 400px !important;
+      }
+    }
+
+    /* ══════════════════════════════════════════════════
+       NOVOS EFEITOS DINÂMICOS + SEÇÕES (refino 2026)
+    ══════════════════════════════════════════════════ */
+
+    /* Scroll progress */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), #e91e8c);
+      z-index: 999; box-shadow: 0 0 12px rgba(0,224,255,.6);
+      transition: width .12s linear;
+    }
+
+    /* Cursor spotlight */
+    .cursor-glow {
+      position: fixed; top: 0; left: 0; width: 460px; height: 460px;
+      border-radius: 50%; pointer-events: none; z-index: 0;
+      background: radial-gradient(circle, rgba(0,224,255,.10), transparent 60%);
+      transform: translate(-50%, -50%); mix-blend-mode: screen; will-change: transform;
+    }
+
+    /* Aurora orbs */
+    .orb { position: fixed; border-radius: 50%; filter: blur(70px); z-index: -1; opacity: .45; pointer-events: none; }
+    .orb-1 { width: 420px; height: 420px; background: rgba(0,224,255,.18); top: -90px; left: -110px; animation: orbMove1 20s ease-in-out infinite; }
+    .orb-2 { width: 380px; height: 380px; background: rgba(139,92,246,.18); top: 42%; right: -130px; animation: orbMove2 24s ease-in-out infinite; }
+    .orb-3 { width: 320px; height: 320px; background: rgba(233,30,140,.13); bottom: -110px; left: 32%; animation: orbMove3 22s ease-in-out infinite; }
+    @keyframes orbMove1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(70px,90px)} }
+    @keyframes orbMove2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-80px,-60px)} }
+    @keyframes orbMove3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(50px,-70px)} }
+
+    /* Header CTA + GitHub icon */
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .icon-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(255,255,255,.05); color: #fff; transition: .25s;
+    }
+    .icon-link:hover { border-color: rgba(0,224,255,.5); color: var(--primary); transform: translateY(-2px); background: rgba(0,224,255,.08); }
+    .icon-link svg { width: 20px; height: 20px; }
+    .nav-btn {
+      padding: 9px 16px; border-radius: 12px; font-size: 13px; font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #06101c; transition: .25s;
+    }
+    .nav-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-ghost { color: #fff; background: rgba(255,255,255,.05); display: inline-flex; align-items: center; gap: 8px; }
+    .btn-ghost svg { width: 18px; height: 18px; }
+
+    /* Hero rotator */
+    .hero-rotator { margin: -6px 0 24px; font-size: 18px; color: var(--text-muted); font-weight: 600; }
+    .hero-rotator b { color: var(--primary); font-weight: 800; }
+    .rot-word { display: inline-block; }
+    .caret { display: inline-block; width: 2px; height: 19px; background: var(--primary); margin-left: 1px; vertical-align: -3px; animation: caretBlink .9s steps(1) infinite; }
+    @keyframes caretBlink { 50% { opacity: 0; } }
+
+    /* Stats strip */
+    .stats-strip { max-width: 1180px; margin: -20px auto 0; padding: 0 22px; position: relative; z-index: 2; }
+    .stats-inner {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 26px;
+      border-radius: 24px; background: rgba(255,255,255,.04); border: 1px solid var(--border); backdrop-filter: blur(12px);
+    }
+    .stat-block { text-align: center; }
+    .stat-block b {
+      display: block; font-size: clamp(28px, 4vw, 40px); font-weight: 900; letter-spacing: -1px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; color: transparent;
+    }
+    .stat-block span { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+    /* Sites section */
+    .sites-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .site-card {
+      border: 1px solid var(--border); border-radius: 26px; overflow: hidden;
+      background: rgba(255,255,255,.04); transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+      transform-style: preserve-3d;
+    }
+    .site-card:hover { border-color: rgba(0,224,255,.4); box-shadow: 0 25px 70px rgba(0,224,255,.10); }
+    .site-browser { background: #0d1220; }
+    .browser-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .browser-dots { display: flex; gap: 5px; }
+    .browser-dots i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .browser-dots i:nth-child(1){ background:#ff5f57 } .browser-dots i:nth-child(2){ background:#febc2e } .browser-dots i:nth-child(3){ background:#28c840 }
+    .browser-url { flex: 1; font-size: 10px; color: var(--text-muted); background: rgba(255,255,255,.05); padding: 5px 10px; border-radius: 7px; }
+    .browser-body { height: 220px; overflow: hidden; position: relative; padding: 16px; }
+
+    /* Restaurant mock */
+    .mock-resto { background: radial-gradient(circle at 30% 0%, rgba(245,158,11,.18), transparent 55%), #0f0b08; display: flex; flex-direction: column; gap: 12px; }
+    .mr-hero { padding: 14px; border-radius: 14px; background: linear-gradient(135deg, rgba(245,158,11,.22), rgba(233,30,140,.14)); display: flex; flex-direction: column; gap: 4px; }
+    .mr-tag { font-size: 9px; font-weight: 800; color: #fcd34d; }
+    .mr-hero strong { font-size: 18px; }
+    .mr-hero small { font-size: 10px; color: #d9c8b0; }
+    .mr-cta { margin-top: 8px; align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #fff; color: #0f0b08; font-size: 10px; font-weight: 800; animation: floatY 3s ease-in-out infinite; }
+    .mr-menu { display: flex; flex-direction: column; gap: 6px; }
+    .mr-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 9px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.06); font-size: 11px; }
+    .mr-item b { color: #fcd34d; }
+
+    /* Portfolio mock */
+    .mock-portfolio { background: radial-gradient(circle at 80% 10%, rgba(139,92,246,.18), transparent 55%), #0a0c16; display: flex; flex-direction: column; gap: 14px; }
+    .mp-head { display: flex; align-items: center; gap: 10px; }
+    .mp-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: 900; color: #06101c; }
+    .mp-head strong { display: block; font-size: 13px; }
+    .mp-head small { font-size: 10px; color: var(--text-muted); }
+    .mp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mp-thumb { height: 44px; border-radius: 9px; background-size: 200% 100%; animation: shimmer 3s linear infinite; }
+    .mp-thumb.t1{ background-image: linear-gradient(90deg, rgba(0,224,255,.25), rgba(139,92,246,.25), rgba(0,224,255,.25)); }
+    .mp-thumb.t2{ background-image: linear-gradient(90deg, rgba(233,30,140,.25), rgba(245,158,11,.25), rgba(233,30,140,.25)); }
+    .mp-thumb.t3{ background-image: linear-gradient(90deg, rgba(34,197,94,.25), rgba(0,224,255,.25), rgba(34,197,94,.25)); }
+    .mp-thumb.t4{ background-image: linear-gradient(90deg, rgba(139,92,246,.25), rgba(233,30,140,.25), rgba(139,92,246,.25)); }
+    .mp-thumb.t5{ background-image: linear-gradient(90deg, rgba(245,158,11,.25), rgba(34,197,94,.25), rgba(245,158,11,.25)); }
+    .mp-thumb.t6{ background-image: linear-gradient(90deg, rgba(0,224,255,.25), rgba(233,30,140,.25), rgba(0,224,255,.25)); }
+
+    /* Shop mock */
+    .mock-shop { background: radial-gradient(circle at 20% 0%, rgba(0,224,255,.15), transparent 55%), #080b14; display: flex; flex-direction: column; gap: 12px; }
+    .ms-top { display: flex; justify-content: space-between; align-items: center; }
+    .ms-top strong { font-size: 14px; }
+    .ms-cart { font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: rgba(0,224,255,.12); color: var(--primary); border: 1px solid rgba(0,224,255,.2); }
+    .ms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .ms-prod { padding: 8px; border-radius: 10px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.07); }
+    .ms-img { height: 34px; border-radius: 7px; margin-bottom: 6px; }
+    .ms-img.p1{ background: linear-gradient(135deg,#00e0ff,#0ea5e9) } .ms-img.p2{ background: linear-gradient(135deg,#8b5cf6,#e91e8c) }
+    .ms-img.p3{ background: linear-gradient(135deg,#f59e0b,#ef4444) } .ms-img.p4{ background: linear-gradient(135deg,#22c55e,#00e0ff) }
+    .ms-prod small { display: block; font-size: 9px; color: var(--text-muted); }
+    .ms-prod b { font-size: 11px; color: #fff; }
+
+    /* Landing mock */
+    .mock-landing { background: radial-gradient(circle at 50% 0%, rgba(139,92,246,.18), transparent 60%), #0a0b13; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding-top: 24px; }
+    .ml-badge { font-size: 9px; font-weight: 800; color: #c4b5fd; padding: 5px 12px; border-radius: 999px; background: rgba(139,92,246,.14); border: 1px solid rgba(139,92,246,.28); }
+    .ml-line { height: 12px; border-radius: 999px; background: rgba(255,255,255,.14); }
+    .ml-line.w80 { width: 80%; } .ml-line.w60 { width: 55%; }
+    .ml-cta { margin-top: 4px; padding: 9px 20px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #06101c; font-size: 11px; font-weight: 800; animation: floatY 3s ease-in-out infinite; }
+    .ml-feats { display: flex; gap: 12px; margin-top: 8px; }
+    .ml-feat { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
+
+    .site-info { padding: 20px 22px; }
+    .site-info h3 { font-size: 19px; margin-bottom: 6px; }
+    .site-info p { color: var(--text-muted); font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
+    .site-tags { display: flex; gap: 7px; flex-wrap: wrap; }
+    .site-tags span { font-size: 11px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--border); color: #d9e2f1; }
+
+    @keyframes floatY { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-4px) } }
+    @keyframes shimmer { from { background-position: 200% 0 } to { background-position: -200% 0 } }
+
+    /* Automações */
+    .autos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 44px; }
+    .auto-card { padding: 24px; border-radius: 22px; background: rgba(255,255,255,.04); border: 1px solid var(--border); transition: transform .3s, border-color .3s; position: relative; overflow: hidden; transform-style: preserve-3d; }
+    .auto-card:hover { border-color: rgba(139,92,246,.4); }
+    .auto-ico { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 16px; background: linear-gradient(135deg, rgba(0,224,255,.15), rgba(139,92,246,.15)); border: 1px solid var(--border); }
+    .auto-card h3 { font-size: 17px; margin-bottom: 8px; }
+    .auto-card p { color: var(--text-muted); font-size: 13px; line-height: 1.6; }
+    .auto-status { position: absolute; top: 20px; right: 20px; font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: rgba(34,197,94,.12); color: #4ade80; border: 1px solid rgba(34,197,94,.25); }
+
+    /* Como começar */
+    .start-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .start-step { padding: 22px; border-radius: 20px; background: rgba(255,255,255,.04); border: 1px solid var(--border); position: relative; transition: transform .3s, border-color .3s; }
+    .start-step:hover { border-color: rgba(0,224,255,.35); transform: translateY(-4px); }
+    .start-num { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #06101c; margin-bottom: 14px; }
+    .start-step h4 { font-size: 15px; margin-bottom: 6px; }
+    .start-step p { color: var(--text-muted); font-size: 13px; line-height: 1.55; }
+    .start-step::after { content: '→'; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); color: rgba(0,224,255,.45); font-size: 18px; z-index: 3; }
+    .start-step:last-child::after { display: none; }
+
+    /* Funil */
+    .funnel-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+    .funnel-method { display: flex; flex-direction: column; gap: 18px; }
+    .funnel-stages { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .funnel-stage { padding: 20px 24px; border-radius: 14px; text-align: center; position: relative; color: #06101c; font-weight: 800; font-size: 16px; transition: transform .3s; box-shadow: 0 14px 40px rgba(0,0,0,.25); }
+    .funnel-stage:hover { transform: scale(1.03); }
+    .funnel-stage small { display: block; font-size: 11px; font-weight: 600; opacity: .78; margin-top: 3px; }
+    .funnel-stage .fn-val { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 20px; font-weight: 900; }
+    .funnel-stage:nth-child(1){ width: 100%; background: linear-gradient(135deg,#00e0ff,#22d3ee); }
+    .funnel-stage:nth-child(2){ width: 86%;  background: linear-gradient(135deg,#22d3ee,#8b5cf6); }
+    .funnel-stage:nth-child(3){ width: 70%;  background: linear-gradient(135deg,#8b5cf6,#c084fc); color: #fff; }
+    .funnel-stage:nth-child(4){ width: 55%;  background: linear-gradient(135deg,#e91e8c,#f472b6); color: #fff; }
+    .funnel-note { text-align: center; font-size: 13px; color: var(--text-muted); padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--border); }
+
+    /* Captação multi-step */
+    .capture-card { padding: 30px; border-radius: 26px; background: linear-gradient(145deg, rgba(0,224,255,.08), rgba(139,92,246,.08)); border: 1px solid var(--border); }
+    .capture-head { margin-bottom: 20px; }
+    .cap-badge { display: inline-flex; font-size: 11px; font-weight: 800; color: var(--primary); padding: 6px 12px; border-radius: 999px; background: rgba(0,224,255,.1); border: 1px solid rgba(0,224,255,.2); margin-bottom: 12px; }
+    .capture-head h3 { font-size: 24px; margin-bottom: 6px; }
+    .capture-head p { color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+    .capture-steps { display: flex; gap: 8px; margin-bottom: 22px; }
+    .cap-dot { flex: 1; height: 5px; border-radius: 99px; background: rgba(255,255,255,.12); transition: .3s; }
+    .cap-dot.active { background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+    .cap-step { display: none; }
+    .cap-step.active { display: block; animation: slideUp .4s ease; }
+    .cap-field { margin-bottom: 16px; }
+    .cap-field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 9px; }
+    .cap-field input, .cap-field textarea { width: 100%; padding: 13px 14px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--border); color: #fff; font-size: 14px; resize: vertical; }
+    .cap-field input:focus, .cap-field textarea:focus { outline: none; border-color: rgba(0,224,255,.5); background: rgba(0,224,255,.05); }
+    .cap-field input::placeholder, .cap-field textarea::placeholder { color: #6b7690; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,.05); cursor: pointer; font-size: 13px; font-weight: 600; transition: .2s; }
+    .chip:hover { border-color: rgba(0,224,255,.4); }
+    .chip.selected { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #06101c; border-color: transparent; }
+    .cap-nav { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+    .cap-success { text-align: center; padding: 12px 6px; }
+    .cap-success h3 { font-size: 22px; }
+
+    .footer-links { display: flex; gap: 16px; }
+
+    /* Responsivo dos novos blocos */
+    @media (max-width: 1000px) {
+      .nav-cta .nav-btn { display: none; }
+    }
+    @media (max-width: 900px) {
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .sites-grid { grid-template-columns: 1fr; }
+      .autos-grid { grid-template-columns: 1fr; }
+      .start-steps { grid-template-columns: repeat(2, 1fr); }
+      .start-step::after { display: none; }
+      .funnel-wrap { grid-template-columns: 1fr; }
+      .cursor-glow { display: none; }
+      .orb { opacity: .3; }
+    }
+    @media (max-width: 600px) {
+      .stats-inner { grid-template-columns: 1fr; }
+      .start-steps { grid-template-columns: 1fr; }
+      .capture-card { padding: 22px; }
+      .hero-rotator { font-size: 16px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="background-glow"></div>
+
+  <header>
+    <nav class="nav">
+      <div class="logo">Portfólio | Lucas Silva <span>.</span></div>
+      <div class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#showcase-projects">Sistemas</a>
+        <a href="#sites">Sites</a>
+        <a href="#funil">Funil</a>
+        <a href="#automacoes">Automações</a>
+        <a href="#skills">Competências</a>
+      </div>
+      <div class="nav-cta">
+        <a href="https://github.com/SilvaLucas0" target="_blank" rel="noopener" class="icon-link" aria-label="GitHub de Lucas Silva">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.4.5 0 5.9 0 12.5c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 24 12.5C24 5.9 18.6.5 12 .5z"/></svg>
+        </a>
+        <a href="#contato" class="nav-btn">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="hero" id="sobre">
+    <div class="hero-content reveal">
+      <div class="badge">Analista de Sistemas • Automação • Operações Digitais</div>
+      <h1>Transformo processos em <span>sistemas, automações e resultados reais.</span></h1>
+      <div class="hero-rotator">Eu construo <b><span class="rot-word" id="rotWord"></span><span class="caret"></span></b></div>
+      <p>Sou Lucas Silva. Construo soluções digitais para empresas que precisam organizar processos, ganhar velocidade comercial e enxergar a operação com clareza. Minha entrega une visão técnica, execução prática e foco em crescimento.</p>
+      <div class="hero-buttons">
+        <a href="#showcase-projects" class="btn btn-primary">Ver meus sistemas</a>
+        <a href="#funil" class="btn btn-secondary">Começar um projeto</a>
+        <a href="https://github.com/SilvaLucas0" target="_blank" rel="noopener" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.4.5 0 5.9 0 12.5c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 24 12.5C24 5.9 18.6.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="photo-card reveal">
+      <div class="photo-box">
+        <img src="minha-foto.jpg.png" alt="Foto de Lucas Silva">
+      </div>
+      <div class="floating-card">
+        <strong>Portfólio profissional</strong><br>
+        Automação, dados e crescimento operacional.
+      </div>
+    </div>
+  </main>
+
+  <div class="stats-strip reveal">
+    <div class="stats-inner">
+      <div class="stat-block"><b data-count="30" data-suffix="+">0</b><span>Projetos entregues</span></div>
+      <div class="stat-block"><b data-count="6" data-suffix=" anos">0</b><span>Experiência em T.I</span></div>
+      <div class="stat-block"><b data-count="12" data-suffix="k+">0</b><span>Mensagens automatizadas</span></div>
+      <div class="stat-block"><b data-count="98" data-suffix="%">0</b><span>Clientes satisfeitos</span></div>
+    </div>
+  </div>
+
+  <section id="showcase-projects">
+    <div class="section-title reveal">
+      <small>Sistemas em destaque</small>
+      <h2>Soluções que mostram como eu transformo processo em produto</h2>
+      <p>Interfaces, automações e painéis criados para acelerar prospecção, reduzir falhas manuais e dar mais controle para marcas e operações digitais.</p>
+    </div>
+
+    <div class="project-showcase reveal">
+      <div class="project-tabs">
+        <button class="project-tab active" data-project="directspeed">
+          <div class="proj-tab-icon">✈</div>
+          <div><strong>DirectSpeed</strong><small>Prospecção e automação no Instagram</small></div>
+          <div class="proj-tab-arrow">→</div>
+        </button>
+        <button class="project-tab" data-project="crm">
+          <div class="proj-tab-icon">🌸</div>
+          <div><strong>CRM para Marcas</strong><small>Dashboard para gestão de influenciadoras</small></div>
+          <div class="proj-tab-arrow">→</div>
+        </button>
+      </div>
+
+      <div class="project-viewer">
+        <div class="viewer-image-box">
+          <div class="viewer-glow"></div>
+
+          <!-- Animação DirectSpeed -->
+          <div id="directspeedDemo" class="directspeed-demo">
+            <div class="ds-demo-copy">
+              <span class="ds-demo-badge"><i></i> Automação ativa</span>
+              <h4>Envie DMs no <span>piloto automático</span></h4>
+              <p>DirectSpeed organiza abordagens no Instagram, automatiza mensagens, controla limites e acelera a prospecção comercial.</p>
+              <div class="ds-demo-stats">
+                <div><strong id="dsDemoSent">0</strong><small>msgs enviadas</small></div>
+                <div><strong>68%</strong><small>taxa de resposta</small></div>
+              </div>
+            </div>
+
+            <div class="ds-demo-stage">
+              <div class="ds-demo-panel">
+                <div class="ds-panel-top">
+                  <div><span class="ds-plane">✈</span><strong>Direct<span>Speed</span></strong></div>
+                  <small>Enviando</small>
+                </div>
+                <div class="ds-panel-user">
+                  <div class="ds-user-avatar">L</div>
+                  <div><strong>Lucas Silva</strong><span>@lucas_silva</span></div>
+                </div>
+                <div class="ds-panel-numbers">
+                  <div><strong id="dsPanelTotal">0</strong><span>Total</span></div>
+                  <div><strong id="dsPanelSent">0</strong><span>Enviados</span></div>
+                  <div><strong>0</strong><span>Erros</span></div>
+                </div>
+                <div class="ds-mini-progress">
+                  <div class="ds-progress-label">
+                    <span>Limite diário</span>
+                    <span id="dsProgressText">0 / 20</span>
+                  </div>
+                  <div class="ds-progress-bg"><div id="dsProgressFill"></div></div>
+                </div>
+                <div class="ds-message-preview">
+                  <small>MSG 1 — Template</small>
+                  <p>Oi <span>{user}</span>, tudo bem? Vi seu perfil e achei incrível.</p>
+                </div>
+              </div>
+
+              <div class="ds-demo-connector"><span>→</span></div>
+
+              <div class="ds-demo-phone">
+                <div class="ds-phone-notch"></div>
+                <div class="ds-phone-header">
+                  <div class="ds-ig-icon">◎</div>
+                  <div><strong>Mensagens</strong><span>Instagram Direct</span></div>
+                </div>
+                <div class="ds-phone-progress"><div id="dsPhoneProgress"></div></div>
+                <div id="dsDemoList" class="ds-demo-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Imagem para outros projetos -->
+          <img id="projectImage" class="project-preview-img" src="" alt="Preview do projeto" style="display: none;">
+
+          <!-- CRM Hub embed -->
+<div id="crmHubEmbed" class="crm-hub-embed" style="display:none;width:100%;height:100%;overflow:hidden;border-radius:18px;position:relative;flex-direction:column;">
+  <!-- Label bar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(233,30,140,0.08);border-bottom:1px solid rgba(233,30,140,0.15);flex-shrink:0;">
+    <div style="display:flex;align-items:center;gap:7px;">
+      <span style="width:6px;height:6px;border-radius:50%;background:#e91e8c;box-shadow:0 0 8px #e91e8c;display:inline-block;animation:crmDot 1.5s infinite;"></span>
+      <span style="font-size:10px;font-weight:700;color:#f06ab5;text-transform:uppercase;letter-spacing:.5px;">Sistema ao vivo</span>
+    </div>
+    <span style="font-size:10px;color:#7a8299;" id="crmScreenLabel">Dashboard Operacional</span>
+    <div style="display:flex;gap:4px;" id="crmIndicators"></div>
+  </div>
+  <!-- Scaled mockup -->
+  <div style="flex:1;overflow:hidden;position:relative;transform-origin:top left;" id="crmMockupWrap">
+    <div class="showcase-wrap">
+    <!-- SIDEBAR -->
+    <div class="hub-sidebar">
+      <div class="hub-logo">
+        <div class="hub-logo-icon">🌸</div>
+        <div class="hub-logo-text">
+          <strong>Chantê Hub</strong>
+          <span>Gestão de Influenciadoras</span>
+        </div>
+      </div>
+      <nav class="hub-nav" id="hubNav">
+        <div class="nav-item" data-screen="dashboard"><span class="nav-ico">⊞</span> Dashboard</div>
+        <div class="nav-item" data-screen="calendario"><span class="nav-ico">📅</span> Calendário</div>
+        <div class="nav-item" data-screen="social"><span class="nav-ico">📱</span> Social Media</div>
+        <div class="nav-item" data-screen="influenciadoras"><span class="nav-ico">👤</span> Influenciadoras</div>
+        <div class="nav-item" data-screen="financeiro"><span class="nav-ico">💳</span> Financeiro</div>
+        <div class="nav-item" data-screen="links"><span class="nav-ico">🔗</span> Links</div>
+        <div class="nav-item" data-screen="entregas"><span class="nav-ico">⊞</span> Entregas</div>
+        <div class="nav-item" data-screen="demandas"><span class="nav-ico">⊞</span> Demandas</div>
+        <div class="nav-item" data-screen="roi"><span class="nav-ico">📊</span> ROI</div>
+        <div class="nav-item" data-screen="ia"><span class="nav-ico">🤖</span> IA</div>
+        <div class="nav-item" data-screen="lembretes"><span class="nav-ico">🔔</span> Lembretes</div>
+      </nav>
+      <div class="hub-footer">© 2024 Collab Manager</div>
+    </div>
+
+    <!-- MAIN SCREENS -->
+    <div class="hub-main" id="hubMain">
+
+      <!-- SCREEN 1: DASHBOARD OPERACIONAL -->
+      <div class="hub-screen" id="screen-dashboard">
+        <div class="screen-title">Dashboard Operacional</div>
+        <div class="screen-sub">Monitoramento de vendas e estoque em tempo real</div>
+        <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+          <span style="padding:4px 10px;border-radius:6px;background:linear-gradient(135deg,var(--pink),var(--purple-hub));font-size:10px;font-weight:700">Hoje</span>
+          <span style="padding:4px 10px;border-radius:6px;background:var(--hub-card);border:1px solid var(--hub-border);font-size:10px;color:var(--hub-muted)">Ontem</span>
+          <span style="padding:4px 10px;border-radius:6px;background:var(--hub-card);border:1px solid var(--hub-border);font-size:10px;color:var(--hub-muted)">7 dias</span>
+          <span style="padding:4px 10px;border-radius:6px;background:var(--hub-card);border:1px solid var(--hub-border);font-size:10px;color:var(--hub-muted)">Este mês</span>
+          <span style="margin-left:8px;padding:4px 10px;border-radius:6px;background:linear-gradient(135deg,var(--pink),var(--purple-hub));font-size:10px;font-weight:700">Todos</span>
+          <span style="padding:4px 10px;border-radius:6px;background:var(--hub-card);border:1px solid var(--hub-border);font-size:10px;color:var(--hub-muted)">TikTok</span>
+          <span style="padding:4px 10px;border-radius:6px;background:var(--hub-card);border:1px solid var(--hub-border);font-size:10px;color:var(--hub-muted)">B4You</span>
+        </div>
+        <div class="stat-row cols4">
+          <div class="stat-card"><div class="stat-icon">🛒</div><div class="stat-val white" id="d1">0</div><div class="stat-lbl">Vendas hoje</div></div>
+          <div class="stat-card"><div class="stat-icon" style="color:var(--green-hub)">$</div><div class="stat-val green" id="d2">R$ 0</div><div class="stat-lbl">Faturamento hoje</div></div>
+          <div class="stat-card"><div class="stat-icon" style="color:var(--pink)">↗</div><div class="stat-val pink" id="d3">0</div><div class="stat-lbl">TikTok hoje</div></div>
+          <div class="stat-card"><div class="stat-icon" style="color:var(--purple-hub)">👥</div><div class="stat-val purple" id="d4">0</div><div class="stat-lbl">B4You hoje</div></div>
+        </div>
+        <div class="stat-row cols4">
+          <div class="stat-card"><div class="stat-icon" style="color:var(--purple-hub)">$</div><div class="stat-val purple" id="d5">R$ 0</div><div class="stat-lbl">Fat. mês</div></div>
+          <div class="stat-card"><div class="stat-icon" style="color:var(--cyan-hub)">🚚</div><div class="stat-val cyan" id="d6">0</div><div class="stat-lbl">Pedidos abertos</div></div>
+          <div class="stat-card"><div class="stat-icon" style="color:var(--red-hub)">✕</div><div class="stat-val red" id="d7">0</div><div class="stat-lbl">Cancelados</div></div>
+          <div class="stat-card"><div class="stat-icon" style="color:var(--orange-hub)">⚠</div><div class="stat-val orange" id="d8">0</div><div class="stat-lbl">Estoque baixo</div></div>
+        </div>
+        <div class="chart-row" style="margin-top:4px">
+          <div class="chart-box">
+            <div class="chart-title">Vendas por dia</div>
+            <div class="line-chart">
+              <svg class="chart" viewBox="0 0 400 80" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#00e0ff" stop-opacity=".4"/>
+                    <stop offset="100%" stop-color="#00e0ff" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,78 L20,76 L40,75 L60,74 L80,72 L100,70 L120,68 L140,65 L160,60 L180,55 L200,45 L220,40 L240,35 L260,30 L280,25 L300,20 L320,18 L340,15 L360,12 L380,10 L400,8" fill="none" stroke="#00e0ff" stroke-width="1.5" opacity=".6"/>
+                <path d="M0,78 L20,76 L40,75 L60,74 L80,72 L100,70 L120,68 L140,65 L160,60 L180,55 L200,45 L220,40 L240,35 L260,30 L280,25 L300,20 L320,18 L340,15 L360,12 L380,10 L400,8 L400,80 L0,80Z" fill="url(#gBlue)"/>
+              </svg>
+            </div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">Fat. por dia</div>
+            <div class="line-chart">
+              <svg class="chart" viewBox="0 0 200 80" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#22c55e" stop-opacity=".4"/>
+                    <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,78 L30,72 L60,65 L90,50 L120,35 L150,20 L180,12 L200,8" fill="none" stroke="#22c55e" stroke-width="1.5" opacity=".6"/>
+                <path d="M0,78 L30,72 L60,65 L90,50 L120,35 L150,20 L180,12 L200,8 L200,80 L0,80Z" fill="url(#gGreen)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: ENTREGAS -->
+      <div class="hub-screen" id="screen-entregas">
+        <div class="screen-title">Entregas</div>
+        <div class="screen-sub">Quarta-Feira, 17 De Junho</div>
+        <div class="stat-row cols4">
+          <div class="stat-card" style="border-top:2px solid var(--red-hub)"><div class="stat-icon" style="color:var(--red-hub)">⚠</div><div class="stat-val red">97</div><div class="stat-lbl">Atrasados</div></div>
+          <div class="stat-card" style="border-top:2px solid var(--orange-hub)"><div class="stat-icon" style="color:var(--orange-hub)">⏰</div><div class="stat-val orange">3</div><div class="stat-lbl">Para Hoje</div></div>
+          <div class="stat-card" style="border-top:2px solid var(--purple-hub)"><div class="stat-icon" style="color:var(--purple-hub)">📅</div><div class="stat-val purple">9</div><div class="stat-lbl">Próx. 7 dias</div></div>
+          <div class="stat-card" style="border-top:2px solid var(--cyan-hub)"><div class="stat-icon" style="color:var(--cyan-hub)">📸</div><div class="stat-val cyan">294</div><div class="stat-lbl">Collabs Ativas</div></div>
+        </div>
+        <div class="alert-banner orange">
+          <span>📦</span>
+          <div><strong>7 influenciadoras aguardando produto</strong><br><span style="font-size:10px;opacity:.8">As entregas delas não estão contando nos números acima até o produto ser enviado.</span></div>
+        </div>
+        <div class="stat-row cols3">
+          <div class="stat-card"><div style="display:flex;align-items:center;gap:6px"><span>👥</span><div><div class="stat-val white" style="font-size:20px">37</div><div class="stat-lbl">Influenciadoras Ativas</div></div></div></div>
+          <div class="stat-card"><div style="display:flex;align-items:center;gap:6px"><span style="color:var(--pink)">📷</span><div><div class="stat-val pink" style="font-size:20px">36</div><div class="stat-lbl">Instagram</div></div></div></div>
+          <div class="stat-card"><div style="display:flex;align-items:center;gap:6px"><span style="color:var(--cyan-hub)">▶</span><div><div class="stat-val cyan" style="font-size:20px">4</div><div class="stat-lbl">TikTok Live</div></div></div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr .45fr;gap:10px;margin-top:8px">
+          <div class="chart-box" style="padding:10px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+              <span style="font-size:11px;font-weight:700">Todos os compromissos</span>
+              <span style="background:rgba(255,255,255,.1);padding:2px 8px;border-radius:99px;font-size:10px">109</span>
+            </div>
+            <table class="hub-table">
+              <tr><td style="font-size:11px;padding:7px 6px">📷 Marina Souza<br><span style="font-size:9px;color:var(--hub-muted)">Story · 16/06 · Post</span></td><td><span class="status-pill atrasado">Atrasado</span></td></tr>
+              <tr><td style="font-size:11px;padding:7px 6px">📷 Letícia Rocha<br><span style="font-size:9px;color:var(--hub-muted)">Story · 12/06 · Post</span></td><td><span class="status-pill atrasado">Atrasado</span></td></tr>
+              <tr><td style="font-size:11px;padding:7px 6px">📷 Camila Ferreira<br><span style="font-size:9px;color:var(--hub-muted)">Story · 12/06 · Post</span></td><td><span class="status-pill atrasado">Atrasado</span></td></tr>
+            </table>
+          </div>
+          <div class="chart-box" style="padding:10px">
+            <div style="font-size:11px;font-weight:700;margin-bottom:8px;color:var(--green-hub)">$ Este mês</div>
+            <div class="fin-rows" style="gap:6px">
+              <div style="padding:8px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.15);border-radius:8px;display:flex;justify-content:space-between"><span style="font-size:10px">↗ Receita</span><span style="color:var(--green-hub);font-size:11px;font-weight:700">R$ 0,00</span></div>
+              <div style="padding:8px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.15);border-radius:8px;display:flex;justify-content:space-between"><span style="font-size:10px">↘ Despesas</span><span style="color:var(--red-hub);font-size:11px;font-weight:700">R$ 1.400</span></div>
+              <div style="padding:8px;background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.10);border-radius:8px;display:flex;justify-content:space-between"><span style="font-size:10px">$ Lucro líquido</span><span style="color:var(--red-hub);font-size:11px;font-weight:700">-R$1.400</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 3: INFLUENCIADORAS -->
+      <div class="hub-screen" id="screen-influenciadoras">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+          <div><div class="screen-title">Influenciadoras</div><div class="screen-sub">39 cadastradas</div></div>
+          <div style="display:flex;gap:8px">
+            <button style="padding:7px 12px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid var(--hub-border);color:#fff;font-size:10px;font-weight:700;cursor:pointer">📣 Avisos Globais</button>
+            <button style="padding:7px 12px;border-radius:9px;background:linear-gradient(135deg,var(--pink),var(--purple-hub));border:none;color:#fff;font-size:10px;font-weight:700;cursor:pointer">+ Nova Influenciadora</button>
+          </div>
+        </div>
+        <div class="stat-row cols3" style="margin-bottom:12px">
+          <div class="stat-card"><div style="font-size:10px;color:var(--hub-muted);margin-bottom:4px">👥 Total Ativas</div><div class="stat-val white" style="font-size:22px">37</div></div>
+          <div class="stat-card"><div style="font-size:10px;color:var(--hub-muted);margin-bottom:4px">📷 Instagram</div><div class="stat-val pink" style="font-size:22px">36</div></div>
+          <div class="stat-card"><div style="font-size:10px;color:var(--hub-muted);margin-bottom:4px">▶ TikTok Live</div><div class="stat-val cyan" style="font-size:22px">4</div></div>
+        </div>
+        <div style="margin-bottom:12px;background:rgba(255,255,255,.04);border:1px solid var(--hub-border);border-radius:9px;padding:7px 10px;display:flex;align-items:center;gap:6px">
+          <span style="color:var(--hub-muted)">🔍</span>
+          <span style="color:var(--hub-muted);font-size:11px">Buscar por nome, @ ou email...</span>
+        </div>
+        <div class="inf-grid">
+          <div class="inf-card">
+            <div class="inf-header"><div class="inf-av">B</div><div><div class="inf-name">Marina Souza</div><div class="inf-handle">@marinasouza_</div></div></div>
+            <div style="font-size:10px;color:var(--hub-muted);margin-bottom:6px">📞 11987654321<br>Ter e Sex Reels 20/06 e 27/06</div>
+            <div style="background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.2);padding:5px 8px;border-radius:7px;font-size:9px;color:#fbbf24;margin-bottom:6px">📦 Aguardando Produto</div>
+            <div class="inf-tags"><span class="inf-tag ativa">Ativa</span><span class="inf-tag">Instagram</span><span style="margin-left:auto;font-size:9px;color:var(--purple-hub)">9 collabs</span></div>
+          </div>
+          <div class="inf-card">
+            <div class="inf-header"><div class="inf-av" style="background:linear-gradient(135deg,var(--purple-hub),var(--cyan-hub))">J</div><div><div class="inf-name">Rafaela Costa</div><div class="inf-handle">@rafaelacosta.fit</div></div></div>
+            <div style="font-size:10px;color:var(--hub-muted);margin-bottom:6px">✉ rafaela.costa09@gmail.com<br>Seg e Qui Reels 19/06 e 26/06</div>
+            <div style="background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.2);padding:5px 8px;border-radius:7px;font-size:9px;color:#fbbf24;margin-bottom:6px">📦 Aguardando Produto</div>
+            <div class="inf-tags"><span class="inf-tag ativa">Ativa</span><span class="inf-tag">Instagram</span><span style="margin-left:auto;font-size:9px;color:var(--purple-hub)">8 collabs</span></div>
+          </div>
+          <div class="inf-card">
+            <div class="inf-header"><div class="inf-av" style="background:linear-gradient(135deg,var(--cyan-hub),#0ea5e9)">J</div><div><div class="inf-name">Bruna Tavares</div><div class="inf-handle">@brunatavares_</div></div></div>
+            <div style="font-size:10px;color:var(--hub-muted);margin-bottom:6px">✉ brunatavares95@icloud.com<br>Ter e Sáb Reels 26/06 e 30/06</div>
+            <div style="background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.2);padding:5px 8px;border-radius:7px;font-size:9px;color:#fbbf24;margin-bottom:6px">📦 Aguardando Produto</div>
+            <div class="inf-tags"><span class="inf-tag ativa">Ativa</span><span class="inf-tag">Instagram</span><span style="margin-left:auto;font-size:9px;color:var(--purple-hub)">9 collabs</span></div>
+          </div>
+          <div class="inf-card">
+            <div class="inf-header"><div class="inf-av" style="background:linear-gradient(135deg,var(--orange-hub),#ef4444)">@</div><div><div class="inf-name">@priscilanuness</div><div class="inf-handle">@priscilanuness (TikTok)</div></div></div>
+            <div style="font-size:10px;color:var(--hub-muted);margin-bottom:6px">✉ priscila.nuness@gmail.com<br>📞 91998234567</div>
+            <div style="height:20px;margin-bottom:6px"></div>
+            <div class="inf-tags"><span class="inf-tag ativa">Ativa</span><span class="inf-tag">TikTok</span><span style="margin-left:auto;font-size:9px;color:var(--purple-hub)">5 collabs</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: CALENDÁRIO -->
+      <div class="hub-screen" id="screen-calendario">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button style="padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.07);border:1px solid var(--hub-border);color:var(--hub-muted);font-size:10px;cursor:pointer">▼ Todas influenciadoras</button>
+            <button style="padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.07);border:1px solid var(--hub-border);color:var(--hub-muted);font-size:10px;cursor:pointer">▼ Todos os status</button>
+            <button style="padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.07);border:1px solid var(--hub-border);color:var(--hub-muted);font-size:10px;cursor:pointer">▼ Todos os tipos</button>
+          </div>
+          <div class="cal-views">
+            <button class="cal-view-btn active">⊞ Mês</button>
+            <button class="cal-view-btn">📅 Semana</button>
+            <button class="cal-view-btn">≡ Agenda</button>
+          </div>
+        </div>
+        <div class="cal-header">
+          <div class="cal-nav">
+            <span style="cursor:pointer;color:var(--hub-muted)">‹</span>
+            <span>junho de 2026</span>
+            <span style="cursor:pointer;color:var(--hub-muted)">›</span>
+            <button style="padding:4px 10px;border-radius:7px;background:#fff;color:#000;font-size:10px;font-weight:700;border:none;cursor:pointer">Hoje</button>
+          </div>
+        </div>
+        <div class="cal-grid">
+          <div class="cal-day-head">DOM</div><div class="cal-day-head">SEG</div><div class="cal-day-head">TER</div>
+          <div class="cal-day-head">QUA</div><div class="cal-day-head">QUI</div><div class="cal-day-head">SEX</div><div class="cal-day-head">SÁB</div>
+          <!-- Row 1 -->
+          <div class="cal-day"><div class="cal-num">31</div></div>
+          <div class="cal-day"><div class="cal-num">1</div><div class="cal-event pink">Giovana Melo</div><div class="cal-event purple">@stephaniedays_</div></div>
+          <div class="cal-day"><div class="cal-num">2</div><div class="cal-event pink">Andressa Pinto</div><div class="cal-event purple">@yasminbarbosa</div></div>
+          <div class="cal-day"><div class="cal-num">3</div><div class="cal-event cyan">@giovanamelo_</div><div class="cal-event green">Isabela Lima</div></div>
+          <div class="cal-day"><div class="cal-num">4</div><div class="cal-event pink">Andressa Pinto</div><div class="cal-event cyan">@giovanamelo_</div></div>
+          <div class="cal-day"><div class="cal-num">5</div><div class="cal-event purple">Stephanie D.</div><div class="cal-event pink">@yasminbarbosa</div></div>
+          <div class="cal-day"><div class="cal-num">6</div><div class="cal-event cyan">@stephaniedays_</div></div>
+          <!-- Row 2 -->
+          <div class="cal-day"><div class="cal-num">7</div><div class="cal-event purple">Stephanie D.</div><div class="cal-event green">@giovanamelo_</div></div>
+          <div class="cal-day"><div class="cal-num">8</div></div>
+          <div class="cal-day"><div class="cal-num">9</div></div>
+          <div class="cal-day"><div class="cal-num">10</div><div class="cal-event green">Fernada Alves</div><div class="cal-event pink">Camila Ferreira</div></div>
+          <div class="cal-day"><div class="cal-num">11</div><div class="cal-event cyan">Andressa Pinto</div></div>
+          <div class="cal-day"><div class="cal-num">12</div><div class="cal-event green">Fernada Alves</div><div class="cal-event pink">Camila Ferreira</div></div>
+          <div class="cal-day"><div class="cal-num">13</div></div>
+          <!-- Row 3 -->
+          <div class="cal-day"><div class="cal-num">14</div></div>
+          <div class="cal-day"><div class="cal-num">15</div><div class="cal-event pink">Camila Ferreira</div><div class="cal-event purple">Giovana Melo</div></div>
+          <div class="cal-day"><div class="cal-num">16</div><div class="cal-event green">Marina Souza</div><div class="cal-event cyan">Andressa Pinto</div></div>
+          <div class="cal-day today"><div class="cal-num">17</div><div class="cal-event pink">Fernada Alves</div><div class="cal-event purple">Camila Ferreira</div></div>
+          <div class="cal-day"><div class="cal-num">18</div><div class="cal-event cyan">Andressa Pinto</div></div>
+          <div class="cal-day"><div class="cal-num">19</div><div class="cal-event green">Marina Souza</div><div class="cal-event pink">Fernada Alves</div></div>
+          <div class="cal-day"><div class="cal-num">20</div><div class="cal-event purple">Fernada Alves</div></div>
+        </div>
+      </div>
+
+      <!-- SCREEN 5: FINANCEIRO -->
+      <div class="hub-screen" id="screen-financeiro">
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          <button style="padding:5px 12px;border-radius:7px;background:linear-gradient(135deg,var(--pink),var(--purple-hub));border:none;color:#fff;font-size:10px;font-weight:700">Dashboard</button>
+          <button style="padding:5px 12px;border-radius:7px;background:var(--hub-card);border:1px solid var(--hub-border);color:var(--hub-muted);font-size:10px">Receitas</button>
+          <button style="padding:5px 12px;border-radius:7px;background:var(--hub-card);border:1px solid var(--hub-border);color:var(--hub-muted);font-size:10px">Despesas</button>
+          <button style="padding:5px 12px;border-radius:7px;background:var(--hub-card);border:1px solid var(--hub-border);color:var(--hub-muted);font-size:10px">Histórico</button>
+          <button style="padding:5px 12px;border-radius:7px;background:var(--hub-card);border:1px solid var(--hub-border);color:var(--hub-muted);font-size:10px">ROI Influenciadoras</button>
+        </div>
+        <div class="stat-row" style="grid-template-columns:repeat(5,1fr);gap:8px">
+          <div class="stat-card" style="background:rgba(34,197,94,.07);border-color:rgba(34,197,94,.2)"><div style="font-size:18px;color:var(--green-hub)">↑</div><div class="stat-val green" style="font-size:18px">R$ 0</div><div class="stat-lbl">Receita</div></div>
+          <div class="stat-card" style="background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.2)"><div style="font-size:18px;color:var(--red-hub)">↓</div><div class="stat-val red" style="font-size:18px">R$ 1.4k</div><div class="stat-lbl">Despesas</div></div>
+          <div class="stat-card" style="background:rgba(139,92,246,.07);border-color:rgba(139,92,246,.2)"><div style="font-size:18px;color:var(--purple-hub)">👥</div><div class="stat-val purple" style="font-size:18px">R$ 1.4k</div><div class="stat-lbl">Influenciadoras</div></div>
+          <div class="stat-card" style="background:rgba(245,158,11,.07);border-color:rgba(245,158,11,.2)"><div style="font-size:18px;color:var(--orange-hub)">📦</div><div class="stat-val orange" style="font-size:18px">R$ 0</div><div class="stat-lbl">Produtos</div></div>
+          <div class="stat-card" style="background:rgba(0,224,255,.07);border-color:rgba(0,224,255,.2)"><div style="font-size:18px;color:var(--cyan-hub)">💳</div><div class="stat-val cyan" style="font-size:18px">R$ 0</div><div class="stat-lbl">Outros</div></div>
+        </div>
+        <div class="chart-row" style="margin-top:10px">
+          <div class="chart-box">
+            <div class="chart-title">Evolução — 6 meses</div>
+            <div class="line-chart" style="height:100px">
+              <svg class="chart" viewBox="0 0 400 100" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ef4444" stop-opacity=".35"/>
+                    <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Receita (quase zero) -->
+                <path d="M0,98 L67,97 L134,96 L200,95 L267,94 L334,93 L400,92" fill="none" stroke="#22c55e" stroke-width="1.5"/>
+                <!-- Despesa (sobe e desce) -->
+                <path d="M0,98 L67,90 L134,60 L200,20 L267,35 L334,55 L400,65" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+                <path d="M0,98 L67,90 L134,60 L200,20 L267,35 L334,55 L400,65 L400,100 L0,100Z" fill="url(#gRed)"/>
+                <text x="5" y="96" font-size="7" fill="#22c55e">jan</text>
+                <text x="72" y="96" font-size="7" fill="#22c55e">fev</text>
+                <text x="140" y="96" font-size="7" fill="#22c55e">mar</text>
+                <text x="205" y="96" font-size="7" fill="#22c55e">abr</text>
+                <text x="270" y="96" font-size="7" fill="#22c55e">mai</text>
+                <text x="336" y="96" font-size="7" fill="#22c55e">jun</text>
+              </svg>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:4px">
+              <div style="display:flex;align-items:center;gap:4px;font-size:9px;color:#22c55e"><span style="width:8px;height:3px;background:#22c55e;border-radius:99px;display:inline-block"></span>Receita</div>
+              <div style="display:flex;align-items:center;gap:4px;font-size:9px;color:#ef4444"><span style="width:8px;height:3px;background:#ef4444;border-radius:99px;display:inline-block"></span>Despesa</div>
+            </div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">Despesas por Categoria</div>
+            <div class="donut-wrap">
+              <svg viewBox="0 0 80 80" width="70" height="70">
+                <circle cx="40" cy="40" r="30" fill="none" stroke="#8b5cf6" stroke-width="14" stroke-dasharray="118 70"/>
+                <circle cx="40" cy="40" r="30" fill="none" stroke="#e91e8c" stroke-width="14" stroke-dasharray="70 118" stroke-dashoffset="-118"/>
+              </svg>
+              <div class="donut-legend">
+                <div class="donut-leg-item"><div class="donut-dot" style="background:var(--purple-hub)"></div><span>Influenciadoras</span><span style="margin-left:auto;font-weight:700">R$ 1.1k</span></div>
+                <div class="donut-leg-item"><div class="donut-dot" style="background:var(--pink)"></div><span>Outros</span><span style="margin-left:auto;font-weight:700">R$ 300</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 6: ROI -->
+      <div class="hub-screen" id="screen-roi">
+        <div class="screen-title">ROI — Influenciadoras</div>
+        <div class="screen-sub">Retorno sobre investimento por parceria</div>
+        <div class="roi-grid">
+          <div class="roi-card">
+            <div class="roi-label">ROI Total</div>
+            <div class="roi-val pink" id="roiVal1">0%</div>
+            <div class="roi-change" style="color:var(--green-hub)">↑ +12% vs mês anterior</div>
+            <div class="roi-bar-wrap"><div class="roi-bar pink" id="roiBar1" style="width:0%"></div></div>
+          </div>
+          <div class="roi-card">
+            <div class="roi-label">Faturamento Gerado</div>
+            <div class="roi-val green" id="roiVal2">R$ 0</div>
+            <div class="roi-change" style="color:var(--green-hub)">↑ por influenciadoras</div>
+            <div class="roi-bar-wrap"><div class="roi-bar green" id="roiBar2" style="width:0%"></div></div>
+          </div>
+          <div class="roi-card">
+            <div class="roi-label">Custo por Collab</div>
+            <div class="roi-val purple" id="roiVal3">R$ 0</div>
+            <div class="roi-change" style="color:var(--hub-muted)">média por parceria</div>
+            <div class="roi-bar-wrap"><div class="roi-bar purple" id="roiBar3" style="width:0%"></div></div>
+          </div>
+          <div class="roi-card">
+            <div class="roi-label">Collabs Ativas</div>
+            <div class="roi-val orange" id="roiVal4">0</div>
+            <div class="roi-change" style="color:var(--hub-muted)">294 no total</div>
+            <div class="roi-bar-wrap"><div class="roi-bar orange" id="roiBar4" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div style="margin-top:4px">
+          <div class="chart-box">
+            <div class="chart-title">Top Influenciadoras por ROI</div>
+            <table class="hub-table">
+              <thead><tr><th>#</th><th>Influenciadora</th><th>Custo</th><th>Gerado</th><th>ROI</th></tr></thead>
+              <tbody>
+                <tr><td style="color:var(--pink);font-weight:900">1</td><td>Nathalia Viera</td><td style="color:var(--hub-muted)">R$ 800</td><td style="color:var(--green-hub)">R$ 4.200</td><td><span class="status-pill ok">+425%</span></td></tr>
+                <tr><td style="color:var(--purple-hub);font-weight:900">2</td><td>Marina Souza</td><td style="color:var(--hub-muted)">R$ 600</td><td style="color:var(--green-hub)">R$ 2.800</td><td><span class="status-pill ok">+367%</span></td></tr>
+                <tr><td style="color:var(--cyan-hub);font-weight:900">3</td><td>Rafaela Costa</td><td style="color:var(--hub-muted)">R$ 400</td><td style="color:var(--green-hub)">R$ 1.600</td><td><span class="status-pill ok">+300%</span></td></tr>
+                <tr><td style="font-weight:900">4</td><td>@priscilanuness</td><td style="color:var(--hub-muted)">R$ 300</td><td style="color:var(--orange-hub)">R$ 800</td><td><span class="status-pill pendente">+167%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 7: IA INTERATIVA -->
+      <div class="hub-screen" id="screen-ia">
+        <div class="screen-title">IA Interativa</div>
+        <div class="screen-sub">Assistente inteligente para pagamentos, entregas e gestão</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div>
+            <div class="ia-window" id="iaWindow">
+              <div class="ia-header">
+                <div class="ia-av">🤖</div>
+                <div style="flex:1"><div class="ia-name">Chantê AI</div><div class="ia-online">Online agora</div></div>
+                <div style="font-size:10px;color:var(--hub-muted)">Powered by AI</div>
+              </div>
+              <div class="ia-messages" id="iaMessages">
+                <div class="ia-msg bot">👋 Olá! Sou a IA do Chantê Hub. Posso ajudar com pagamentos, entregas e gestão das influenciadoras.</div>
+              </div>
+              <div class="ia-input">
+                <div class="ia-input-box" id="iaInputBox">Perguntar sobre entregas atrasadas...</div>
+                <div class="ia-send">✈</div>
+              </div>
+            </div>
+            <div class="alert-banner pink" style="margin-top:8px">
+              <span>🔔</span>
+              <div><strong>IA detectou 7 entregas críticas</strong><br><span style="font-size:10px">Clique para ver recomendações automáticas</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="chart-box" style="padding:10px;margin-bottom:10px">
+              <div class="chart-title">Sugestões da IA</div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="padding:8px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.15);border-radius:8px;font-size:10px">
+                  <div style="font-weight:700;color:#f87171;margin-bottom:2px">⚠ Urgente</div>
+                  Marina Souza — Story atrasado há 1 dia. Enviar lembrete?
+                </div>
+                <div style="padding:8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.15);border-radius:8px;font-size:10px">
+                  <div style="font-weight:700;color:#fbbf24;margin-bottom:2px">📦 Logística</div>
+                  7 influenciadoras aguardando produto. Confirmar envio?
+                </div>
+                <div style="padding:8px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.15);border-radius:8px;font-size:10px">
+                  <div style="font-weight:700;color:#4ade80;margin-bottom:2px">💡 Insight</div>
+                  Nathalia Viera tem ROI de 425%. Aumentar parceria?
+                </div>
+              </div>
+            </div>
+            <div class="chart-box" style="padding:10px">
+              <div class="chart-title">Automações ativas</div>
+              <div style="display:flex;flex-direction:column;gap:5px">
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:10px"><span>🔔 Lembrete de entrega</span><span style="color:var(--green-hub);font-weight:700">✓ Ativo</span></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:10px"><span>💰 Alerta de pagamento</span><span style="color:var(--green-hub);font-weight:700">✓ Ativo</span></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:10px"><span>📦 Status de produto</span><span style="color:var(--green-hub);font-weight:700">✓ Ativo</span></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:10px"><span>📊 Relatório semanal</span><span style="color:var(--orange-hub);font-weight:700">⏸ Pausado</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 8: LEMBRETES -->
+      <div class="hub-screen" id="screen-lembretes">
+        <div class="screen-title">Lembretes Automáticos</div>
+        <div class="screen-sub">Avisos inteligentes para parcerias, pagamentos e entregas</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--pink);margin-bottom:8px">🔴 Urgentes hoje</div>
+            <div class="reminder-list">
+              <div class="reminder"><div class="reminder-ico pink-bg">📸</div><div class="reminder-body"><div class="reminder-title">Story — Marina Souza</div><div class="reminder-meta">Atrasado 1 dia · Instagram · 16/06</div></div><span class="reminder-badge urgente">Urgente</span></div>
+              <div class="reminder"><div class="reminder-ico orange-bg">💰</div><div class="reminder-body"><div class="reminder-title">Pagamento — Letícia Rocha</div><div class="reminder-meta">Vence hoje · R$ 800,00</div></div><span class="reminder-badge hoje">Hoje</span></div>
+              <div class="reminder"><div class="reminder-ico purple-bg">📦</div><div class="reminder-body"><div class="reminder-title">Produto — Camila Ferreira</div><div class="reminder-meta">Envio pendente · aguardando há 3 dias</div></div><span class="reminder-badge urgente">Urgente</span></div>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:var(--orange-hub);margin:12px 0 8px">🟡 Amanhã</div>
+            <div class="reminder-list">
+              <div class="reminder"><div class="reminder-ico cyan-bg">📹</div><div class="reminder-body"><div class="reminder-title">Reel — Rafaela Costa</div><div class="reminder-meta">18/06 · Instagram · Reels</div></div><span class="reminder-badge amanha">Amanhã</span></div>
+              <div class="reminder"><div class="reminder-ico orange-bg">💳</div><div class="reminder-body"><div class="reminder-title">Pagamento — 3 influenciadoras</div><div class="reminder-meta">Vence 18/06 · R$ 2.400 total</div></div><span class="reminder-badge amanha">Amanhã</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="chart-box" style="padding:10px;margin-bottom:10px">
+              <div class="chart-title">Status dos avisos</div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div><div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px"><span>Enviados hoje</span><span style="color:var(--green-hub);font-weight:700">14</span></div><div class="prog-bar"><div class="prog-fill" style="background:var(--green-hub);width:70%"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px"><span>Abertos</span><span style="color:var(--orange-hub);font-weight:700">8</span></div><div class="prog-bar"><div class="prog-fill" style="background:var(--orange-hub);width:40%"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px"><span>Respondidos</span><span style="color:var(--cyan-hub);font-weight:700">6</span></div><div class="prog-bar"><div class="prog-fill" style="background:var(--cyan-hub);width:30%"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px"><span>Ignorados</span><span style="color:var(--red-hub);font-weight:700">2</span></div><div class="prog-bar"><div class="prog-fill" style="background:var(--red-hub);width:10%"></div></div></div>
+              </div>
+            </div>
+            <div class="chart-box" style="padding:10px">
+              <div class="chart-title">Canais de aviso</div>
+              <div style="display:flex;flex-direction:column;gap:5px;margin-top:4px">
+                <div style="display:flex;align-items:center;gap:8px;font-size:10px"><span>💬</span><span>WhatsApp direto</span><span style="margin-left:auto;color:var(--green-hub);font-weight:700">Ativo</span></div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:10px"><span>✉</span><span>E-mail automático</span><span style="margin-left:auto;color:var(--green-hub);font-weight:700">Ativo</span></div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:10px"><span>🔔</span><span>Push interno</span><span style="margin-left:auto;color:var(--green-hub);font-weight:700">Ativo</span></div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:10px"><span>📱</span><span>SMS</span><span style="margin-left:auto;color:var(--hub-muted)">Em breve</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end hub-main -->
+  </div>
+
+  <!-- INDICATORS -->
+  <div class="screen-indicators" id="indicators"></div>
+  <div class="screen-label" id="screenLabel">Dashboard Operacional</div>
+  </div>
+</div>
+        </div>
+
+        <div class="viewer-content">
+          <div class="viewer-top">
+            <span id="projectCategory" class="viewer-category">Automação Comercial</span>
+            <span id="projectStatus" class="viewer-status">Projeto ativo</span>
+          </div>
+          <h3 id="projectTitle">DirectSpeed</h3>
+          <p id="projectDescription">Ferramenta voltada para prospecção no Instagram, com foco em automação de mensagens, organização de templates e ganho de velocidade na abordagem comercial.</p>
+          <div id="projectTags" class="viewer-tags">
+            <span class="viewer-tag">Instagram</span>
+            <span class="viewer-tag">Automação</span>
+            <span class="viewer-tag">Prospecção</span>
+            <span class="viewer-tag">Templates</span>
+          </div>
+          <div class="viewer-actions">
+            <a href="#contato" class="btn btn-primary">Conversar sobre projeto</a>
+            <a href="#skills" class="btn btn-secondary">Ver competências</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SITES ============ -->
+  <section id="sites">
+    <div class="section-title reveal">
+      <small>Sites & Landing Pages</small>
+      <h2>Sites que vendem, não só bonitos</h2>
+      <p>Cada projeto é pensado para converter: velocidade, design moderno e uma jornada clara do visitante até o contato. Veja alguns modelos que eu construo.</p>
+    </div>
+
+    <div class="sites-grid">
+
+      <!-- Restaurante -->
+      <div class="site-card reveal" data-tilt>
+        <div class="site-browser">
+          <div class="browser-bar">
+            <div class="browser-dots"><i></i><i></i><i></i></div>
+            <div class="browser-url">🔒 sabor-e-arte.com.br</div>
+          </div>
+          <div class="browser-body mock-resto">
+            <div class="mr-hero">
+              <span class="mr-tag">🍷 Cardápio digital</span>
+              <strong>Sabor &amp; Arte</strong>
+              <small>Cozinha autoral • Reservas online</small>
+              <span class="mr-cta">Reservar mesa</span>
+            </div>
+            <div class="mr-menu">
+              <div class="mr-item"><span>🍝 Massa artesanal</span><b>R$ 48</b></div>
+              <div class="mr-item"><span>🥩 Filé grelhado</span><b>R$ 72</b></div>
+              <div class="mr-item"><span>🍰 Sobremesa da casa</span><b>R$ 26</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="site-info">
+          <h3>LP de Restaurante</h3>
+          <p>Cardápio digital, botão de reserva e integração com WhatsApp e Instagram para lotar as mesas.</p>
+          <div class="site-tags"><span>Cardápio</span><span>Reservas</span><span>Delivery</span></div>
+        </div>
+      </div>
+
+      <!-- Portfólio -->
+      <div class="site-card reveal" data-tilt>
+        <div class="site-browser">
+          <div class="browser-bar">
+            <div class="browser-dots"><i></i><i></i><i></i></div>
+            <div class="browser-url">🔒 studio-criativo.com</div>
+          </div>
+          <div class="browser-body mock-portfolio">
+            <div class="mp-head">
+              <div class="mp-avatar">A</div>
+              <div><strong>Ana Freelancer</strong><small>Designer &amp; Ilustradora</small></div>
+            </div>
+            <div class="mp-grid">
+              <div class="mp-thumb t1"></div><div class="mp-thumb t2"></div><div class="mp-thumb t3"></div>
+              <div class="mp-thumb t4"></div><div class="mp-thumb t5"></div><div class="mp-thumb t6"></div>
+            </div>
+          </div>
+        </div>
+        <div class="site-info">
+          <h3>Portfólio Profissional</h3>
+          <p>Vitrine elegante para freelancers e criativos mostrarem trabalhos e captarem clientes.</p>
+          <div class="site-tags"><span>Galeria</span><span>Sobre</span><span>Contato</span></div>
+        </div>
+      </div>
+
+      <!-- E-commerce -->
+      <div class="site-card reveal" data-tilt>
+        <div class="site-browser">
+          <div class="browser-bar">
+            <div class="browser-dots"><i></i><i></i><i></i></div>
+            <div class="browser-url">🔒 loja-nova.com.br</div>
+          </div>
+          <div class="browser-body mock-shop">
+            <div class="ms-top"><strong>🛍️ NovaStore</strong><span class="ms-cart">🛒 2</span></div>
+            <div class="ms-grid">
+              <div class="ms-prod"><div class="ms-img p1"></div><small>Tênis Runner</small><b>R$ 259</b></div>
+              <div class="ms-prod"><div class="ms-img p2"></div><small>Jaqueta Urban</small><b>R$ 399</b></div>
+              <div class="ms-prod"><div class="ms-img p3"></div><small>Boné Style</small><b>R$ 89</b></div>
+              <div class="ms-prod"><div class="ms-img p4"></div><small>Mochila Pro</small><b>R$ 179</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="site-info">
+          <h3>Loja / E-commerce</h3>
+          <p>Catálogo, carrinho e checkout integrado a Pix e cartão — pronto para vender no automático.</p>
+          <div class="site-tags"><span>Catálogo</span><span>Carrinho</span><span>Pagamentos</span></div>
+        </div>
+      </div>
+
+      <!-- Landing institucional -->
+      <div class="site-card reveal" data-tilt>
+        <div class="site-browser">
+          <div class="browser-bar">
+            <div class="browser-dots"><i></i><i></i><i></i></div>
+            <div class="browser-url">🔒 consultoria-pro.com</div>
+          </div>
+          <div class="browser-body mock-landing">
+            <span class="ml-badge">✦ Landing de alta conversão</span>
+            <div class="ml-line w80"></div>
+            <div class="ml-line w60"></div>
+            <span class="ml-cta">Quero um orçamento</span>
+            <div class="ml-feats"><div class="ml-feat">⚡</div><div class="ml-feat">🎯</div><div class="ml-feat">📈</div></div>
+          </div>
+        </div>
+        <div class="site-info">
+          <h3>Landing Page de Serviço</h3>
+          <p>Página única focada em uma oferta: headline forte, prova social e um único botão de ação.</p>
+          <div class="site-tags"><span>Oferta</span><span>Captação</span><span>Conversão</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ AUTOMAÇÕES & COMO COMEÇAR ============ -->
+  <section id="automacoes">
+    <div class="section-title reveal">
+      <small>Automações & Setup</small>
+      <h2>Automações que trabalham por você 24/7</h2>
+      <p>Elimino tarefas manuais e conecto suas ferramentas. Configuro tudo do zero e deixo rodando — você só acompanha os resultados.</p>
+    </div>
+
+    <div class="autos-grid">
+      <div class="auto-card reveal" data-tilt>
+        <span class="auto-status">✓ Ativo</span>
+        <div class="auto-ico">💬</div>
+        <h3>Lembretes no WhatsApp</h3>
+        <p>Disparos automáticos de lembretes, cobranças e confirmações direto no WhatsApp do cliente.</p>
+      </div>
+      <div class="auto-card reveal" data-tilt>
+        <span class="auto-status">✓ Ativo</span>
+        <div class="auto-ico">🔁</div>
+        <h3>Recuperação de vendas</h3>
+        <p>Carrinho abandonado e leads frios reativados com mensagens no tempo certo, sem esforço manual.</p>
+      </div>
+      <div class="auto-card reveal" data-tilt>
+        <span class="auto-status">✓ Ativo</span>
+        <div class="auto-ico">📊</div>
+        <h3>Relatórios automáticos</h3>
+        <p>Resumo diário de vendas, entregas e indicadores enviado no seu e-mail ou painel toda manhã.</p>
+      </div>
+      <div class="auto-card reveal" data-tilt>
+        <span class="auto-status">✓ Ativo</span>
+        <div class="auto-ico">🔗</div>
+        <h3>Integração de APIs</h3>
+        <p>Conecto Instagram, WhatsApp, planilhas, e-mail e sistemas para os dados fluírem sozinhos.</p>
+      </div>
+      <div class="auto-card reveal" data-tilt>
+        <span class="auto-status">✓ Ativo</span>
+        <div class="auto-ico">🤖</div>
+        <h3>Atendimento com IA</h3>
+        <p>Bots que respondem dúvidas, qualificam leads e encaminham só o que precisa de você.</p>
+      </div>
+      <div class="auto-card reveal" data-tilt>
+        <span class="auto-status">✓ Ativo</span>
+        <div class="auto-ico">⚙️</div>
+        <h3>Fluxos sob medida</h3>
+        <p>Processos internos automatizados conforme a rotina real do seu negócio, do jeito que precisa.</p>
+      </div>
+    </div>
+
+    <div class="section-title reveal" style="margin-top:20px;margin-bottom:28px">
+      <small>Como começar</small>
+      <h2 style="font-size:clamp(26px,4vw,38px)">Do primeiro contato ao sistema no ar</h2>
+    </div>
+    <div class="start-steps">
+      <div class="start-step reveal">
+        <div class="start-num">1</div>
+        <h4>Diagnóstico gratuito</h4>
+        <p>Conversamos sobre seu processo e onde está o gargalo. Sem compromisso.</p>
+      </div>
+      <div class="start-step reveal">
+        <div class="start-num">2</div>
+        <h4>Proposta &amp; escopo</h4>
+        <p>Defino o que vai ser feito, prazo e valor, tudo claro e por escrito.</p>
+      </div>
+      <div class="start-step reveal">
+        <div class="start-num">3</div>
+        <h4>Configuração</h4>
+        <p>Construo, integro e testo tudo. Você acompanha a evolução em cada etapa.</p>
+      </div>
+      <div class="start-step reveal">
+        <div class="start-num">4</div>
+        <h4>Go live &amp; suporte</h4>
+        <p>Coloco no ar, treino você e mantenho o suporte para tudo rodar liso.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FUNIL ============ -->
+  <section id="funil">
+    <div class="section-title reveal">
+      <small>Funil de Vendas</small>
+      <h2>Do visitante ao cliente, com método</h2>
+      <p>Estruturo cada etapa da jornada para transformar tráfego em vendas — e agora você pode começar o seu projeto direto por aqui.</p>
+    </div>
+
+    <div class="funnel-wrap">
+
+      <!-- Funil visual do método -->
+      <div class="funnel-method reveal">
+        <div class="funnel-stages">
+          <div class="funnel-stage">Atração<small>Anúncios, Instagram &amp; SEO</small><span class="fn-val">100%</span></div>
+          <div class="funnel-stage">Interesse<small>Landing page &amp; conteúdo</small><span class="fn-val">62%</span></div>
+          <div class="funnel-stage">Decisão<small>Oferta &amp; prova social</small><span class="fn-val">34%</span></div>
+          <div class="funnel-stage">Conversão<small>Venda &amp; automação</small><span class="fn-val">18%</span></div>
+        </div>
+        <div class="funnel-note">📈 Cada etapa é medida e otimizada. O que não se mede, não se melhora.</div>
+      </div>
+
+      <!-- Funil de captação (multi-step) -->
+      <div class="capture-card reveal">
+        <div class="capture-head">
+          <span class="cap-badge">🚀 Comece agora</span>
+          <h3>Vamos montar seu projeto</h3>
+          <p>Responda 3 passos rápidos e eu recebo seu pedido no WhatsApp.</p>
+        </div>
+        <div class="capture-steps">
+          <div class="cap-dot active"></div>
+          <div class="cap-dot"></div>
+          <div class="cap-dot"></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="cap-step active">
+          <div class="cap-field">
+            <label>1. O que você precisa?</label>
+            <div class="chip-row">
+              <div class="chip" data-tipo="Site / Landing Page">🌐 Site / LP</div>
+              <div class="chip" data-tipo="Sistema sob medida">⚙️ Sistema</div>
+              <div class="chip" data-tipo="Automação">🤖 Automação</div>
+              <div class="chip" data-tipo="Funil de vendas">📈 Funil</div>
+              <div class="chip" data-tipo="E-commerce">🛍️ Loja</div>
+            </div>
+          </div>
+          <div class="cap-nav">
+            <button type="button" class="btn btn-primary" onclick="capNext()">Continuar →</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="cap-step">
+          <div class="cap-field">
+            <label>2. Seu nome</label>
+            <input type="text" id="capNome" placeholder="Como posso te chamar?">
+          </div>
+          <div class="cap-field">
+            <label>WhatsApp (opcional)</label>
+            <input type="tel" id="capWhats" placeholder="(00) 00000-0000">
+          </div>
+          <div class="cap-nav">
+            <button type="button" class="btn btn-secondary" onclick="capPrev()">← Voltar</button>
+            <button type="button" class="btn btn-primary" onclick="capNext()">Continuar →</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="cap-step">
+          <div class="cap-field">
+            <label>3. Conte um pouco do projeto</label>
+            <textarea id="capMsg" rows="3" placeholder="Ex: quero uma LP para meu restaurante com reservas..."></textarea>
+          </div>
+          <div class="cap-nav">
+            <button type="button" class="btn btn-secondary" onclick="capPrev()">← Voltar</button>
+            <button type="button" class="btn btn-primary" onclick="capSubmit()">💬 Enviar no WhatsApp</button>
+          </div>
+        </div>
+
+        <!-- Success -->
+        <div class="cap-step">
+          <div class="cap-success">
+            <div style="font-size:44px;margin-bottom:10px">✅</div>
+            <h3>Pedido enviado!</h3>
+            <p style="color:var(--text-muted);margin-top:8px">Abri o WhatsApp com seu resumo. Se não abriu, me chama direto — respondo rapidinho.</p>
+            <a class="btn btn-primary" href="https://wa.me/5591982765501" target="_blank" rel="noopener" style="margin-top:16px;display:inline-block">Falar no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="jornada">
+    <div class="section-title reveal">
+      <small>Experiência</small>
+      <h2>Trajetória sólida em T.I, vendas e marketing digital</h2>
+      <p>Anos de atuação prática em infraestrutura, desenvolvimento de sistemas e operações digitais — com resultados reais em empresas e projetos próprios.</p>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-year">
+          <span class="tl-tag">Atual</span>
+          Dev & Soluções
+        </div>
+        <div class="timeline-content">
+          <h3>Desenvolvedor · Sistemas, Sites & Automações</h3>
+          <p>Atuo na criação de sistemas sob medida, sites de alta conversão e automações que eliminam fluxos manuais — transformando processos confusos em operações claras, rápidas e escaláveis. Cada projeto nasce de um problema real e termina com uma solução que o cliente consegue usar de verdade.</p>
+          <div class="tl-pills">
+            <span>Criação de Sites</span><span>Sistemas sob medida</span><span>Automação de processos</span><span>Marketing Digital</span><span>Vendas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-year">
+          <span class="tl-tag">Anterior</span>
+          TI Hospitalar
+        </div>
+        <div class="timeline-content">
+          <h3>Analista de T.I · HPEG</h3>
+          <p>Infraestrutura de redes, servidores, suporte técnico e projetos de sistemas para ambiente hospitalar — incluindo implantação de PACS/DICOM para laudo e visualização de exames de imagem.</p>
+          <div class="tl-pills">
+            <span>Servidores</span><span>Redes</span><span>PACS/DICOM</span><span>Infraestrutura</span><span>Processos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-year">
+          <span class="tl-tag">Projetos</span>
+          Sistemas
+        </div>
+        <div class="timeline-content">
+          <h3>Analista & Desenvolvedor · Projetos próprios</h3>
+          <p>Construção de soluções digitais completas — DirectSpeed (prospecção no Instagram) e Chantê Hub (CRM para marcas com influenciadoras). Da arquitetura ao produto final.</p>
+          <div class="tl-pills">
+            <span>CRM</span><span>Automação</span><span>Dashboards</span><span>APIs</span><span>Produto Digital</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-title reveal">
+      <small>Competências</small>
+      <h2>O que eu entrego na prática</h2>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-area">
+        <div class="skill-area-icon">⚙️</div>
+        <div class="skill-area-title">Sistemas & Automação</div>
+        <div class="skill-area-desc">Análise de processos, desenvolvimento de sistemas sob medida, integrações via API, automações de WhatsApp, Instagram e e-mail, dashboards operacionais e CRM.</div>
+      </div>
+      <div class="skill-area">
+        <div class="skill-area-icon">🌐</div>
+        <div class="skill-area-title">Sites & Marketing Digital</div>
+        <div class="skill-area-desc">Criação de sites profissionais e landing pages de alta conversão, funis de vendas, estratégias de tráfego e presença digital para negócios e marcas.</div>
+      </div>
+      <div class="skill-area">
+        <div class="skill-area-icon">🏗️</div>
+        <div class="skill-area-title">Infraestrutura de T.I</div>
+        <div class="skill-area-desc">Servidores, redes, PACS hospitalar, backups, suporte técnico e documentação — experiência real em ambiente crítico de saúde.</div>
+      </div>
+      <div class="skill-area">
+        <div class="skill-area-icon">📊</div>
+        <div class="skill-area-title">Gestão & Operações</div>
+        <div class="skill-area-desc">Indicadores, financeiro, controle de entregas, gestão de equipes e operações digitais — traduzindo dados em decisões mais rápidas e seguras.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="contato">
+    <div class="contact-card reveal">
+      <div class="contact-badge">Disponível para projetos</div>
+      <h2>Vamos construir algo que funciona de verdade?</h2>
+      <p>Site, sistema, automação ou estratégia digital — se você quer sair do improviso e ter uma operação estruturada, posso ajudar.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="https://wa.me/5591982765501" target="_blank">💬 Falar no WhatsApp</a>
+        <a class="btn btn-secondary" href="mailto:lucassilva@email.com">✉ Enviar e-mail</a>
+        <a class="btn btn-ghost" href="https://github.com/SilvaLucas0" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.4.5 0 5.9 0 12.5c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 24 12.5C24 5.9 18.6.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+      <div class="contact-trust">
+        <span>✓ Entrega rápida</span>
+        <span>✓ Resultado mensurável</span>
+        <span>✓ Suporte contínuo</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-logo">Lucas<span>.</span></span>
+      <span>© 2026 Lucas Silva — Sistemas, Sites & Automações</span>
+      <div class="footer-links">
+        <a href="https://github.com/SilvaLucas0" target="_blank" rel="noopener" style="color:var(--primary)">GitHub</a>
+        <a href="https://wa.me/5591982765501" target="_blank" style="color:var(--primary)">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       REVEAL ON SCROLL
+       ============================================================ */
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active');
+    });
+    window.addEventListener('scroll', () => {
+      document.querySelectorAll('.reveal').forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active');
+      });
+    });
+
+    /* ============================================================
+       PROJECTS DATA
+       ============================================================ */
+    const projectsData = {
+      directspeed: {
+        title: "DirectSpeed",
+        category: "Automação Comercial",
+        status: "Extensão Chrome ativa",
+        type: "demo",
+        description: "Sistema de prospecção para Instagram criado para acelerar abordagens, organizar templates, controlar limites diários e dar previsibilidade para operações comerciais que dependem de volume, cadência e acompanhamento.",
+        tags: ["Instagram", "Direct", "Automação", "Prospecção"]
+      },
+      crm: {
+        title: "CRM para Marcas",
+        category: "Dashboard Operacional",
+        status: "Sistema completo ativo",
+        type: "hub",
+        description: "Dashboard completo para marcas gerenciarem influenciadoras, entregas, financeiro, ROI e operação — com IA integrada e alertas automáticos. Veja o sistema funcionando ao vivo.",
+        tags: ["CRM", "Dashboard", "Influenciadoras", "IA", "ROI", "Entregas"]
+      }
+    };
+
+    /* ============================================================
+       SHOWCASE INTERATIVO
+       ============================================================ */
+    const projectTabs     = document.querySelectorAll(".project-tab");
+    const projectImage    = document.getElementById("projectImage");
+    const projectCategory = document.getElementById("projectCategory");
+    const projectStatus   = document.getElementById("projectStatus");
+    const projectTitle    = document.getElementById("projectTitle");
+    const projectDescription = document.getElementById("projectDescription");
+    const projectTags     = document.getElementById("projectTags");
+    const viewerContent   = document.querySelector(".viewer-content");
+    const viewerImageBox  = document.querySelector(".viewer-image-box");
+    const directspeedDemo = document.getElementById("directspeedDemo");
+    const crmHubEmbed     = document.getElementById("crmHubEmbed");
+
+    let currentProject    = "directspeed";
+    let autoRotate;
+    let transitionTimeout;
+
+    const projectShowcase = document.querySelector('.project-showcase');
+
+    function applyProjectContent(project) {
+      /* hide all visual panels */
+      directspeedDemo.style.display = "none";
+      projectImage.style.display    = "none";
+      if (crmHubEmbed) crmHubEmbed.style.display = "none";
+
+      /* toggle CRM full-width layout */
+      if (projectShowcase) projectShowcase.classList.toggle('crm-mode', project.type === 'hub');
+
+      if (project.type === "demo") {
+        directspeedDemo.style.display = "grid";
+
+      } else if (project.type === "hub") {
+        if (crmHubEmbed) {
+          crmHubEmbed.style.display = "flex";
+          /* in crm-mode no scaling needed — hub fills naturally */
+          if (typeof hubStart === 'function') hubStart();
+        }
+
+      } else {
+        projectImage.style.display = "block";
+        projectImage.src = project.image || '';
+        projectImage.alt = "Preview: " + project.title;
+      }
+
+      projectCategory.textContent  = project.category;
+      projectStatus.textContent    = project.status;
+      projectTitle.textContent     = project.title;
+      projectDescription.textContent = project.description;
+
+      projectTags.innerHTML = "";
+      (project.tags || []).forEach(tag => {
+        const s = document.createElement("span");
+        s.className = "viewer-tag";
+        s.textContent = tag;
+        projectTags.appendChild(s);
+      });
+    }
+
+    function loadProject(key) {
+      const project = projectsData[key];
+      if (!project) return;
+      currentProject = key;
+
+      projectTabs.forEach(tab => tab.classList.toggle("active", tab.dataset.project === key));
+
+      clearTimeout(transitionTimeout);
+      applyProjectContent(project);
+    }
+
+    projectTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        loadProject(tab.dataset.project);
+        clearInterval(autoRotate);
+        startPortfolioRotate();
+      });
+    });
+
+    function startPortfolioRotate() {
+      const order = ["directspeed", "crm"];
+      autoRotate = setInterval(() => {
+        loadProject(order[(order.indexOf(currentProject) + 1) % order.length]);
+      }, 5200);
+    }
+
+    applyProjectContent(projectsData.directspeed);
+    startPortfolioRotate();
+
+    /* ============================================================
+       DIRECTSPEED ANIMATION
+       ============================================================ */
+    const dsDemoLeads = [
+      { initials:"C", name:"@carla_marketing", msg:"Oi Carla, vi seu perfil..." },
+      { initials:"J", name:"@john.creator",    msg:"Oi John, tudo bem?" },
+      { initials:"A", name:"@ana.business",    msg:"Oi Ana, achei incrível!" },
+      { initials:"M", name:"@marco.ads",       msg:"Oi Marco, vi seu conteúdo..." },
+      { initials:"R", name:"@rafa.creator",    msg:"Oi Rafa, tudo certo?" }
+    ];
+    const dsDemoList     = document.getElementById("dsDemoList");
+    const dsDemoSent     = document.getElementById("dsDemoSent");
+    const dsPanelTotal   = document.getElementById("dsPanelTotal");
+    const dsPanelSent    = document.getElementById("dsPanelSent");
+    const dsProgressText = document.getElementById("dsProgressText");
+    const dsProgressFill = document.getElementById("dsProgressFill");
+    const dsPhoneProgress= document.getElementById("dsPhoneProgress");
+    let dsCounter = 0, dsLeadIndex = 0;
+    const dsLimit = 20;
+
+    function createDsDemoItem(lead, sending) {
+      const item = document.createElement("div");
+      item.className = "ds-demo-dm " + (sending ? "sending" : "done");
+      item.innerHTML = `
+        <div class="ds-dm-avatar">${lead.initials}</div>
+        <div class="ds-dm-info">
+          <strong>${lead.name}</strong>
+          <span>${sending ? '<span class="ds-typing"><i></i><i></i><i></i></span>' : lead.msg}</span>
+        </div>
+        <div class="ds-dm-check">✓</div>`;
+      return item;
+    }
+
+    function updateDsNumbers() {
+      const pct = Math.min((dsCounter / dsLimit) * 100, 100);
+      dsDemoSent.textContent     = dsCounter;
+      dsPanelTotal.textContent   = dsCounter;
+      dsPanelSent.textContent    = dsCounter;
+      dsProgressText.textContent = dsCounter + " / " + dsLimit;
+      dsProgressFill.style.width = pct + "%";
+      dsPhoneProgress.style.width= pct + "%";
+    }
+
+    function runDsSend() {
+      const lead = dsDemoLeads[dsLeadIndex % dsDemoLeads.length];
+      dsLeadIndex++; dsCounter++;
+      if (dsCounter > dsLimit) { dsCounter = 1; dsDemoList.innerHTML = ""; }
+      updateDsNumbers();
+      const item = createDsDemoItem(lead, true);
+      dsDemoList.insertBefore(item, dsDemoList.firstChild);
+      setTimeout(() => {
+        item.classList.replace("sending", "done");
+        const sp = item.querySelector(".ds-dm-info span");
+        if (sp) sp.textContent = lead.msg;
+      }, 900);
+      while (dsDemoList.children.length > 6) dsDemoList.removeChild(dsDemoList.lastChild);
+    }
+
+    dsDemoLeads.slice(0, 3).forEach(lead => dsDemoList.appendChild(createDsDemoItem(lead, false)));
+    setTimeout(() => { runDsSend(); setInterval(runDsSend, 2200); }, 1000);
+
+    /* ============================================================
+       CRM HUB EMBED — SCALE
+       ============================================================ */
+    /* scaleCrmMockup: in crm-mode the hub fills full width naturally, no scaling */
+    function scaleCrmMockup() { /* no-op in crm-mode layout */ }
+
+    /* ============================================================
+       CRM HUB EMBED — CAROUSEL  (plain vars, no IIFE)
+       ============================================================ */
+    const HUB_SCREENS = [
+      { id:'dashboard',       label:'Dashboard Operacional',   navKey:'dashboard' },
+      { id:'entregas',        label:'Entregas & Compromissos',  navKey:'entregas' },
+      { id:'influenciadoras', label:'Influenciadoras',          navKey:'influenciadoras' },
+      { id:'calendario',      label:'Calendário de Entregas',   navKey:'calendario' },
+      { id:'financeiro',      label:'Financeiro',               navKey:'financeiro' },
+      { id:'roi',             label:'ROI — Retorno por Collab', navKey:'roi' },
+      { id:'ia',              label:'IA Interativa',            navKey:'ia' },
+      { id:'lembretes',       label:'Lembretes Automáticos',    navKey:'lembretes' },
+    ];
+
+    var hubCurrent = 0;
+    var hubTimer   = null;
+    var hubStarted = false;
+
+    /* Build dot indicators */
+    (function() {
+      const cont = document.getElementById('crmIndicators');
+      if (!cont) return;
+      HUB_SCREENS.forEach(function(s, i) {
+        var dot = document.createElement('div');
+        dot.className = 'screen-ind' + (i === 0 ? ' active' : '');
+        dot.style.cssText = 'width:20px;height:4px;border-radius:99px;background:rgba(255,255,255,.2);cursor:pointer;transition:all .3s;';
+        dot.addEventListener('click', function() { hubGoTo(i); hubResetTimer(); });
+        cont.appendChild(dot);
+      });
+    })();
+
+    function hubGoTo(idx) {
+      var prev = hubCurrent;
+      hubCurrent = idx;
+
+      document.querySelectorAll('.hub-screen').forEach(function(s) {
+        s.classList.remove('active', 'leaving');
+        s.style.pointerEvents = 'none';
+      });
+
+      var prevEl = document.getElementById('screen-' + HUB_SCREENS[prev].id);
+      if (prevEl) {
+        prevEl.classList.add('leaving');
+        setTimeout(function() { prevEl.classList.remove('leaving'); }, 600);
+      }
+      var nextEl = document.getElementById('screen-' + HUB_SCREENS[idx].id);
+      if (nextEl) { nextEl.classList.add('active'); nextEl.style.pointerEvents = 'auto'; }
+
+      /* sidebar highlight */
+      document.querySelectorAll('.nav-item').forEach(function(n) { n.classList.remove('active'); });
+      var nav = document.querySelector('[data-screen="' + HUB_SCREENS[idx].navKey + '"]');
+      if (nav) nav.classList.add('active');
+
+      /* dot indicators */
+      document.querySelectorAll('#crmIndicators div').forEach(function(el, i) {
+        el.style.background = i === idx ? 'linear-gradient(90deg,#e91e8c,#8b5cf6)' : 'rgba(255,255,255,.2)';
+        el.style.width      = i === idx ? '32px' : '20px';
+      });
+
+      /* label */
+      var lbl = document.getElementById('crmScreenLabel');
+      if (lbl) {
+        lbl.style.opacity = '0';
+        setTimeout(function() {
+          lbl.textContent  = HUB_SCREENS[idx].label;
+          lbl.style.opacity = '1';
+        }, 200);
+      }
+
+      /* per-screen animations */
+      if (HUB_SCREENS[idx].id === 'dashboard') hubAnimDashboard();
+      if (HUB_SCREENS[idx].id === 'roi')       hubAnimRoi();
+      if (HUB_SCREENS[idx].id === 'ia')        hubAnimIA();
+    }
+
+    function hubResetTimer() {
+      if (hubTimer) clearInterval(hubTimer);
+      hubTimer = setInterval(function() {
+        hubGoTo((hubCurrent + 1) % HUB_SCREENS.length);
+      }, 4800);
+    }
+
+    function hubStart() {
+      if (hubStarted) { hubResetTimer(); return; }
+      hubStarted = true;
+      hubGoTo(0);
+      hubResetTimer();
+    }
+
+    /* ── Dashboard counters ── */
+    function hubAnimDashboard() {
+      var targets = { d1:247, d2:'R$ 18.4k', d3:89, d4:63, d5:'R$ 142k', d6:34, d7:8, d8:12 };
+      Object.entries(targets).forEach(function([id, target]) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (typeof target === 'string') { setTimeout(function(){ el.textContent = target; }, 400); return; }
+        var val = 0, inc = target / (900/16);
+        var t = setInterval(function() {
+          val += inc;
+          if (val >= target) { val = target; clearInterval(t); }
+          el.textContent = Math.round(val);
+        }, 16);
+      });
+    }
+
+    /* ── ROI counters ── */
+    function hubAnimRoi() {
+      setTimeout(function() {
+        [{val:'roiVal1',num:'+284%',bar:'roiBar1',w:75},
+         {val:'roiVal2',num:'R$ 9.4k',bar:'roiBar2',w:60},
+         {val:'roiVal3',num:'R$ 37,80',bar:'roiBar3',w:45},
+         {val:'roiVal4',num:'294',bar:'roiBar4',w:85}
+        ].forEach(function(d) {
+          var vEl = document.getElementById(d.val);
+          var bEl = document.getElementById(d.bar);
+          if (bEl) bEl.style.width = d.w + '%';
+          if (vEl) setTimeout(function(){ vEl.textContent = d.num; }, 400);
+        });
+      }, 200);
+    }
+
+    /* ── IA conversation ── */
+    var iaConvo = [
+      { type:'user',   text:'Quais entregas estão atrasadas?' },
+      { type:'typing', text:'' },
+      { type:'bot',    text:'📋 Encontrei 97 entregas atrasadas. As mais críticas: @marinasouza_ (1 dia), @leticia.rocha (5 dias), @camilaferreira_ (5 dias). Deseja enviar lembretes automáticos?' },
+      { type:'user',   text:'Sim, envia lembretes para todas!' },
+      { type:'typing', text:'' },
+      { type:'bot',    text:'✅ Lembretes enviados! 97 influenciadoras notificadas via WhatsApp. Taxa de resposta média: 68%. Acompanhe em tempo real.' },
+    ];
+    var iaIdx = 0, iaPlaying = false;
+
+    function hubAnimIA() {
+      if (iaPlaying) return;
+      iaPlaying = true;
+      var msgs = document.getElementById('iaMessages');
+      if (!msgs) { iaPlaying = false; return; }
+      msgs.innerHTML = '<div class="ia-msg bot">👋 Olá! Sou a IA do Chantê Hub. Posso ajudar com pagamentos, entregas e gestão das influenciadoras.</div>';
+      iaIdx = 0;
+      hubPlayIA();
+    }
+
+    function hubPlayIA() {
+      if (iaIdx >= iaConvo.length) { iaPlaying = false; return; }
+      var msg = iaConvo[iaIdx++];
+      var msgs = document.getElementById('iaMessages');
+      if (!msgs) { iaPlaying = false; return; }
+      setTimeout(function() {
+        if (msg.type === 'typing') {
+          var el = document.createElement('div');
+          el.className = 'ia-msg bot typing';
+          el.innerHTML = '<div class="ia-typing"><i></i><i></i><i></i></div>';
+          msgs.appendChild(el);
+          msgs.scrollTop = msgs.scrollHeight;
+          setTimeout(function() { el.remove(); hubPlayIA(); }, 1200);
+          return;
+        }
+        var el = document.createElement('div');
+        el.className = 'ia-msg ' + msg.type;
+        el.textContent = msg.text;
+        msgs.appendChild(el);
+        msgs.scrollTop = msgs.scrollHeight;
+        hubPlayIA();
+      }, msg.type === 'typing' ? 200 : 600);
+    }
+
+    /* ============================================================
+       EFEITOS DINÂMICOS — progresso, cursor, orbs, contadores, tilt
+       ============================================================ */
+
+    /* Scroll progress bar */
+    var _sp = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      _sp.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    });
+
+    /* Cursor spotlight */
+    var _cg = document.getElementById('cursorGlow');
+    if (_cg && window.matchMedia('(pointer:fine)').matches) {
+      window.addEventListener('mousemove', function (e) {
+        _cg.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px) translate(-50%,-50%)';
+      });
+    } else if (_cg) { _cg.style.display = 'none'; }
+
+    /* Tilt hover */
+    document.querySelectorAll('[data-tilt]').forEach(function (el) {
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = 'perspective(800px) rotateY(' + (x * 6) + 'deg) rotateX(' + (-y * 6) + 'deg) translateY(-6px)';
+      });
+      el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+    });
+
+    /* Animated counters */
+    var _counters = document.querySelectorAll('[data-count]');
+    var _cObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        var target = parseFloat(el.dataset.count);
+        var suffix = el.dataset.suffix || '';
+        var v = 0, step = target / 55;
+        var t = setInterval(function () {
+          v += step;
+          if (v >= target) { v = target; clearInterval(t); }
+          el.textContent = Math.round(v) + suffix;
+        }, 22);
+        _cObs.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    _counters.forEach(function (c) { _cObs.observe(c); });
+
+    /* Hero rotator (typing) */
+    var _rotWords = ['sistemas sob medida', 'sites de alta conversão', 'automações inteligentes', 'funis de vendas', 'dashboards e CRM'];
+    var _rotEl = document.getElementById('rotWord');
+    var _rwi = 0, _rci = 0, _rdel = false;
+    function _typeRot() {
+      var w = _rotWords[_rwi];
+      _rotEl.textContent = _rdel ? w.slice(0, _rci--) : w.slice(0, _rci++);
+      if (!_rdel && _rci > w.length) { _rdel = true; setTimeout(_typeRot, 1400); return; }
+      if (_rdel && _rci < 0) { _rdel = false; _rwi = (_rwi + 1) % _rotWords.length; _rci = 0; }
+      setTimeout(_typeRot, _rdel ? 45 : 85);
+    }
+    if (_rotEl) _typeRot();
+
+    /* ============================================================
+       FUNIL DE CAPTAÇÃO — multi-step → WhatsApp
+       ============================================================ */
+    (function () {
+      var steps = document.querySelectorAll('.cap-step');
+      var dots  = document.querySelectorAll('.cap-dot');
+      var cur = 0;
+      var data = { tipo: '', nome: '', whats: '', msg: '' };
+
+      function setStep(i) {
+        if (steps[cur]) steps[cur].classList.remove('active');
+        cur = i;
+        if (steps[cur]) steps[cur].classList.add('active');
+        dots.forEach(function (d, k) { d.classList.toggle('active', k <= Math.min(cur, dots.length - 1)); });
+      }
+
+      document.querySelectorAll('.chip[data-tipo]').forEach(function (ch) {
+        ch.addEventListener('click', function () {
+          document.querySelectorAll('.chip[data-tipo]').forEach(function (c) { c.classList.remove('selected'); });
+          ch.classList.add('selected');
+          data.tipo = ch.dataset.tipo;
+        });
+      });
+
+      window.capNext = function () {
+        if (cur === 0 && !data.tipo) {
+          var row = document.querySelector('.chip-row');
+          if (row) { row.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 240 }); }
+          return;
+        }
+        if (cur < steps.length - 2) setStep(cur + 1);
+      };
+      window.capPrev = function () { if (cur > 0) setStep(cur - 1); };
+      window.capSubmit = function () {
+        var n = document.getElementById('capNome');
+        var w = document.getElementById('capWhats');
+        var m = document.getElementById('capMsg');
+        data.nome = n ? n.value.trim() : '';
+        data.whats = w ? w.value.trim() : '';
+        data.msg = m ? m.value.trim() : '';
+        var text =
+          'Olá Lucas! Vim pelo seu portfólio.%0A%0A' +
+          '*Projeto:* ' + (data.tipo || 'Não informado') + '%0A' +
+          '*Nome:* ' + (data.nome || 'Não informado') +
+          (data.whats ? '%0A*WhatsApp:* ' + data.whats : '') +
+          (data.msg ? '%0A*Detalhes:* ' + data.msg : '');
+        window.open('https://wa.me/5591982765501?text=' + text, '_blank');
+        setStep(steps.length - 1);
+      };
+    })();
+
+  </script>
+</body>
+</html>

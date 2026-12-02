@@ -70,7 +70,7 @@
     }
     .hero h1 span {
       background: linear-gradient(90deg, var(--primary), var(--secondary));
-      -webkit-background-clip: text; color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .hero p { font-size: 18px; line-height: 1.7; color: var(--text-muted); max-width: 650px; margin-bottom: 32px; }
     .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -242,7 +242,7 @@
     .ds-demo-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; color: #a78bfa; background: rgba(139, 92, 246, 0.12); border: 1px solid rgba(139, 92, 246, 0.28); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 14px; }
     .ds-demo-badge i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 12px #22c55e; animation: dsBlink 1.4s ease-in-out infinite; font-style: normal; display: inline-block; }
     .ds-demo-copy h4 { font-size: clamp(24px, 3vw, 34px); line-height: 1.05; margin-bottom: 14px; }
-    .ds-demo-copy h4 span { background: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; color: transparent; }
+    .ds-demo-copy h4 span { background: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .ds-demo-copy p { color: var(--text-muted); font-size: 14px; line-height: 1.7; margin-bottom: 18px; }
     .ds-demo-stats { display: flex; gap: 18px; }
     .ds-demo-stats div { display: flex; flex-direction: column; gap: 3px; }
@@ -680,7 +680,7 @@ body{font-family:'Inter',sans-serif;background:#06080f;color:#fff;overflow-x:hid
 .hero-top h1 em{
   font-style:normal;
   background:linear-gradient(135deg,var(--pink),var(--purple-hub),var(--cyan-hub));
-  -webkit-background-clip:text;color:transparent;
+  -webkit-background-clip:text; background-clip: text;color:transparent;
 }
 .hero-top p{color:var(--hub-muted);font-size:17px;line-height:1.7;max-width:580px;margin:0 auto 28px;}
 .hero-features{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
@@ -1319,7 +1319,7 @@ svg.chart{width:100%;height:100%;overflow:visible}
     .stat-block { text-align: center; }
     .stat-block b {
       display: block; font-size: clamp(28px, 4vw, 40px); font-weight: 900; letter-spacing: -1px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; color: transparent;
+      background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .stat-block span { font-size: 13px; color: var(--text-muted); font-weight: 600; }
 
@@ -1496,8 +1496,6 @@ svg.chart{width:100%;height:100%;overflow:visible}
         <a href="#showcase-projects">Sistemas</a>
         <a href="#sites">Sites</a>
         <a href="#funil">Funil</a>
-        <a href="#automacoes">Automações</a>
-        <a href="#skills">Competências</a>
       </div>
       <div class="nav-cta">
         <a href="https://github.com/SilvaLucas0" target="_blank" rel="noopener" class="icon-link" aria-label="GitHub de Lucas Silva">
@@ -1512,7 +1510,6 @@ svg.chart{width:100%;height:100%;overflow:visible}
     <div class="hero-content reveal">
       <div class="badge">Analista de Sistemas • Automação • Operações Digitais</div>
       <h1>Transformo processos em <span>sistemas, automações e resultados reais.</span></h1>
-      <div class="hero-rotator">Eu construo <b><span class="rot-word" id="rotWord"></span><span class="caret"></span></b></div>
       <p>Sou Lucas Silva. Construo soluções digitais para empresas que precisam organizar processos, ganhar velocidade comercial e enxergar a operação com clareza. Minha entrega une visão técnica, execução prática e foco em crescimento.</p>
       <div class="hero-buttons">
         <a href="#showcase-projects" class="btn btn-primary">Ver meus sistemas</a>
@@ -1528,21 +1525,8 @@ svg.chart{width:100%;height:100%;overflow:visible}
       <div class="photo-box">
         <img src="minha-foto.jpg.png" alt="Foto de Lucas Silva">
       </div>
-      <div class="floating-card">
-        <strong>Portfólio profissional</strong><br>
-        Automação, dados e crescimento operacional.
-      </div>
     </div>
   </main>
-
-  <div class="stats-strip reveal">
-    <div class="stats-inner">
-      <div class="stat-block"><b data-count="30" data-suffix="+">0</b><span>Projetos entregues</span></div>
-      <div class="stat-block"><b data-count="6" data-suffix=" anos">0</b><span>Experiência em T.I</span></div>
-      <div class="stat-block"><b data-count="12" data-suffix="k+">0</b><span>Mensagens automatizadas</span></div>
-      <div class="stat-block"><b data-count="98" data-suffix="%">0</b><span>Clientes satisfeitos</span></div>
-    </div>
-  </div>
 
   <section id="showcase-projects">
     <div class="section-title reveal">
@@ -2096,7 +2080,6 @@ svg.chart{width:100%;height:100%;overflow:visible}
           </div>
           <div class="viewer-actions">
             <a href="#contato" class="btn btn-primary">Conversar sobre projeto</a>
-            <a href="#skills" class="btn btn-secondary">Ver competências</a>
           </div>
         </div>
       </div>
@@ -2215,53 +2198,8 @@ svg.chart{width:100%;height:100%;overflow:visible}
     </div>
   </section>
 
-  <!-- ============ AUTOMAÇÕES & COMO COMEÇAR ============ -->
-  <section id="automacoes">
-    <div class="section-title reveal">
-      <small>Automações & Setup</small>
-      <h2>Automações que trabalham por você 24/7</h2>
-      <p>Elimino tarefas manuais e conecto suas ferramentas. Configuro tudo do zero e deixo rodando — você só acompanha os resultados.</p>
-    </div>
-
-    <div class="autos-grid">
-      <div class="auto-card reveal" data-tilt>
-        <span class="auto-status">✓ Ativo</span>
-        <div class="auto-ico">💬</div>
-        <h3>Lembretes no WhatsApp</h3>
-        <p>Disparos automáticos de lembretes, cobranças e confirmações direto no WhatsApp do cliente.</p>
-      </div>
-      <div class="auto-card reveal" data-tilt>
-        <span class="auto-status">✓ Ativo</span>
-        <div class="auto-ico">🔁</div>
-        <h3>Recuperação de vendas</h3>
-        <p>Carrinho abandonado e leads frios reativados com mensagens no tempo certo, sem esforço manual.</p>
-      </div>
-      <div class="auto-card reveal" data-tilt>
-        <span class="auto-status">✓ Ativo</span>
-        <div class="auto-ico">📊</div>
-        <h3>Relatórios automáticos</h3>
-        <p>Resumo diário de vendas, entregas e indicadores enviado no seu e-mail ou painel toda manhã.</p>
-      </div>
-      <div class="auto-card reveal" data-tilt>
-        <span class="auto-status">✓ Ativo</span>
-        <div class="auto-ico">🔗</div>
-        <h3>Integração de APIs</h3>
-        <p>Conecto Instagram, WhatsApp, planilhas, e-mail e sistemas para os dados fluírem sozinhos.</p>
-      </div>
-      <div class="auto-card reveal" data-tilt>
-        <span class="auto-status">✓ Ativo</span>
-        <div class="auto-ico">🤖</div>
-        <h3>Atendimento com IA</h3>
-        <p>Bots que respondem dúvidas, qualificam leads e encaminham só o que precisa de você.</p>
-      </div>
-      <div class="auto-card reveal" data-tilt>
-        <span class="auto-status">✓ Ativo</span>
-        <div class="auto-ico">⚙️</div>
-        <h3>Fluxos sob medida</h3>
-        <p>Processos internos automatizados conforme a rotina real do seu negócio, do jeito que precisa.</p>
-      </div>
-    </div>
-
+  <!-- ============ COMO COMEÇAR ============ -->
+  <section id="processo">
     <div class="section-title reveal" style="margin-top:20px;margin-bottom:28px">
       <small>Como começar</small>
       <h2 style="font-size:clamp(26px,4vw,38px)">Do primeiro contato ao sistema no ar</h2>
@@ -2381,89 +2319,6 @@ svg.chart{width:100%;height:100%;overflow:visible}
       </div>
 
     </div>
-  </section>
-
-  <section id="jornada">
-    <div class="section-title reveal">
-      <small>Experiência</small>
-      <h2>Trajetória sólida em T.I, vendas e marketing digital</h2>
-      <p>Anos de atuação prática em infraestrutura, desenvolvimento de sistemas e operações digitais — com resultados reais em empresas e projetos próprios.</p>
-    </div>
-    <div class="timeline">
-
-      <div class="timeline-item reveal">
-        <div class="timeline-year">
-          <span class="tl-tag">Atual</span>
-          Dev & Soluções
-        </div>
-        <div class="timeline-content">
-          <h3>Desenvolvedor · Sistemas, Sites & Automações</h3>
-          <p>Atuo na criação de sistemas sob medida, sites de alta conversão e automações que eliminam fluxos manuais — transformando processos confusos em operações claras, rápidas e escaláveis. Cada projeto nasce de um problema real e termina com uma solução que o cliente consegue usar de verdade.</p>
-          <div class="tl-pills">
-            <span>Criação de Sites</span><span>Sistemas sob medida</span><span>Automação de processos</span><span>Marketing Digital</span><span>Vendas</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-year">
-          <span class="tl-tag">Anterior</span>
-          TI Hospitalar
-        </div>
-        <div class="timeline-content">
-          <h3>Analista de T.I · HPEG</h3>
-          <p>Infraestrutura de redes, servidores, suporte técnico e projetos de sistemas para ambiente hospitalar — incluindo implantação de PACS/DICOM para laudo e visualização de exames de imagem.</p>
-          <div class="tl-pills">
-            <span>Servidores</span><span>Redes</span><span>PACS/DICOM</span><span>Infraestrutura</span><span>Processos</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-year">
-          <span class="tl-tag">Projetos</span>
-          Sistemas
-        </div>
-        <div class="timeline-content">
-          <h3>Analista & Desenvolvedor · Projetos próprios</h3>
-          <p>Construção de soluções digitais completas — DirectSpeed (prospecção no Instagram) e Chantê Hub (CRM para marcas com influenciadoras). Da arquitetura ao produto final.</p>
-          <div class="tl-pills">
-            <span>CRM</span><span>Automação</span><span>Dashboards</span><span>APIs</span><span>Produto Digital</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="section-title reveal">
-      <small>Competências</small>
-      <h2>O que eu entrego na prática</h2>
-    </div>
-    <div class="skills-grid reveal">
-      <div class="skill-area">
-        <div class="skill-area-icon">⚙️</div>
-        <div class="skill-area-title">Sistemas & Automação</div>
-        <div class="skill-area-desc">Análise de processos, desenvolvimento de sistemas sob medida, integrações via API, automações de WhatsApp, Instagram e e-mail, dashboards operacionais e CRM.</div>
-      </div>
-      <div class="skill-area">
-        <div class="skill-area-icon">🌐</div>
-        <div class="skill-area-title">Sites & Marketing Digital</div>
-        <div class="skill-area-desc">Criação de sites profissionais e landing pages de alta conversão, funis de vendas, estratégias de tráfego e presença digital para negócios e marcas.</div>
-      </div>
-      <div class="skill-area">
-        <div class="skill-area-icon">🏗️</div>
-        <div class="skill-area-title">Infraestrutura de T.I</div>
-        <div class="skill-area-desc">Servidores, redes, PACS hospitalar, backups, suporte técnico e documentação — experiência real em ambiente crítico de saúde.</div>
-      </div>
-      <div class="skill-area">
-        <div class="skill-area-icon">📊</div>
-        <div class="skill-area-title">Gestão & Operações</div>
-        <div class="skill-area-desc">Indicadores, financeiro, controle de entregas, gestão de equipes e operações digitais — traduzindo dados em decisões mais rápidas e seguras.</div>
-      </div>
-    </div>
-
   </section>
 
   <section id="contato">
@@ -2899,39 +2754,6 @@ svg.chart{width:100%;height:100%;overflow:visible}
       });
       el.addEventListener('mouseleave', function () { el.style.transform = ''; });
     });
-
-    /* Animated counters */
-    var _counters = document.querySelectorAll('[data-count]');
-    var _cObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target;
-        var target = parseFloat(el.dataset.count);
-        var suffix = el.dataset.suffix || '';
-        var v = 0, step = target / 55;
-        var t = setInterval(function () {
-          v += step;
-          if (v >= target) { v = target; clearInterval(t); }
-          el.textContent = Math.round(v) + suffix;
-        }, 22);
-        _cObs.unobserve(el);
-      });
-    }, { threshold: 0.4 });
-    _counters.forEach(function (c) { _cObs.observe(c); });
-
-    /* Hero rotator (typing) */
-    var _rotWords = ['sistemas sob medida', 'sites de alta conversão', 'automações inteligentes', 'funis de vendas', 'dashboards e CRM'];
-    var _rotEl = document.getElementById('rotWord');
-    var _rwi = 0, _rci = 0, _rdel = false;
-    function _typeRot() {
-      var w = _rotWords[_rwi];
-      _rotEl.textContent = _rdel ? w.slice(0, _rci--) : w.slice(0, _rci++);
-      if (!_rdel && _rci > w.length) { _rdel = true; setTimeout(_typeRot, 1400); return; }
-      if (_rdel && _rci < 0) { _rdel = false; _rwi = (_rwi + 1) % _rotWords.length; _rci = 0; }
-      setTimeout(_typeRot, _rdel ? 45 : 85);
-    }
-    if (_rotEl) _typeRot();
-
     /* ============================================================
        FUNIL DE CAPTAÇÃO — multi-step → WhatsApp
        ============================================================ */
